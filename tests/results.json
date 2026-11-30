@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T05:44:58",
+ "generated": "2026-11-30T05:49:49",
  "browser": "Chromium (Playwright, headless)",
  "summary": {
   "total": 97,
@@ -285,7 +285,7 @@
    "tolerance": null,
    "measured": null,
    "passed": true,
-   "note": "31 redraws"
+   "note": "32 redraws"
   },
   {
    "id": "R1",
@@ -667,33 +667,33 @@
    "id": "S1",
    "what": "dragging the cutoff line with the 30-run ensemble on: p95 time from the change to the views on screen redrawn is at most 100 ms",
    "tolerance": 100,
-   "measured": 75.5,
+   "measured": 64.29999999981374,
    "passed": true,
-   "note": "n=114, median 47.8 ms, p95 75.5 ms; all dependent views (incl. off-screen) p95 145.0 ms"
+   "note": "n=113, median 45.1 ms, p95 64.3 ms; all dependent views (incl. off-screen) p95 127.3 ms"
   },
   {
    "id": "S1b",
    "what": "same drag: p95 time for the Web Worker to return the 30-run metrics and view 8 to redraw is at most 100 ms",
    "tolerance": 100,
-   "measured": 37.89999999990687,
+   "measured": 39,
    "passed": true,
-   "note": "n=54, median 21.4 ms, p95 37.9 ms"
+   "note": "n=54, median 20.6 ms, p95 39.0 ms"
   },
   {
    "id": "S2",
    "what": "a new noise level: the views on screen redraw within 100 ms (the rest follow in the next frame, the ensemble from the worker)",
    "tolerance": 100,
-   "measured": 66.70000000018626,
+   "measured": 66.60000000009313,
    "passed": true,
-   "note": "on-screen update 44-67 ms; all seven views 40-124 ms"
+   "note": "on-screen update 44-67 ms; all seven views 38-90 ms"
   },
   {
    "id": "S3",
    "what": "first draw of all nine views in under 1 s",
    "tolerance": 1000,
-   "measured": 347.1999999997206,
+   "measured": 304.1999999997206,
    "passed": true,
-   "note": "347 ms"
+   "note": "304 ms"
   },
   {
    "id": "M1",

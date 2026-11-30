@@ -20,6 +20,8 @@ python -m http.server 8000                             # a local static server
 
 The data bundle in `data/` is committed, so the page also runs without the first four steps: serve the folder, or open `index.html` straight from disk (it then reads `data/bundle.js`, the same CSV text). After loading, the page makes no network request.
 
+Hosted copy (once GitHub Pages is on for this repository, branch `main`, folder `/`): https://jmglitxh27.github.io/kumar_project_visualization_final/ . The release that matches this README is tag `v1.0.0`.
+
 ## The nine views
 
 Each view has a headline that states the takeaway, a "Look for" line, an illustrated picture that explains the idea in everyday terms, the chart the proposal specifies with lettered callouts, a "How to read this" strip, a live readout, a one-sentence text summary, a data table, CSV download, and its fidelity statement and parameter-mapping audit. Colours: blue the wanted tone, orange the unwanted tone, grey the noise, navy what the sensor records, green the result after filtering, magenta the filter.
@@ -76,7 +78,7 @@ NumPy 2.5.3, SciPy 1.18.1, Python 3.13.18, Node v22.23.5; run 2026-11-30. **64 o
 | MC-CELL | Monte Carlo of a map cell: the Web Worker code against SciPy, same seeds | 1 | 0.0% | pass |
 | BUNDLE | Data bundle written by the preparation script, recomputed independently | 4 | 44.3% | pass |
 | PULSE | View 7 pulse through the one-pass filter against scipy.signal.sosfilt | 1 | 0.0% | pass |
-| SPEED-core | Core recompute time per control change, ms (target: whole page under 100 ms) | 4 | 14.7% | pass |
+| SPEED-core | Core recompute time per control change, ms (target: whole page under 100 ms) | 4 | 18.1% | pass |
 
 The NC5 row about 118e06 is reported, not pass/fail: the check is that the page says "approximates" unless the difference is below 5 µV.
 
@@ -201,7 +203,16 @@ The browser test reads these numbers off the page; `verify.py` recomputes them w
 
 ### Fresh clone
 
-Not run.
+`tests/fresh_clone.py`, run 2026-11-30 on a clone of https://github.com/jmglitxh27/kumar_project_visualization_final.git:
+
+- **pass**: git clone into an empty folder (https://github.com/jmglitxh27/kumar_project_visualization_final.git)
+- **pass**: the clone has the page, the vendored Plotly, the data bundle, the preparation script and the pinned requirements
+- **pass**: raw PhysioNet records and the 20 MB per-seed runs are not committed
+- **pass**: served by a local static server and opened in a clean browser profile: nine views drawn, Web Worker running, CSV files fetched, no errors
+- **pass**: observation mode works in the clone (the committed ECG excerpt)
+- **pass**: prepare_data.py runs in the clone from the raw records (19 s)
+- **pass**: the files it writes are identical to the committed ones (provenance apart from its time and commit columns) (identical: ATTRIBUTION.md, design_map.csv, ecg_excerpts.csv, filter_response.csv, manifest.json, nc5.json, provenance.csv, trace_observation.csv, trace_simulation.csv)
+- **not run**: pip install -r data-prep/requirements.txt and prepare_data.py --download (they need internet, which this workspace does not have)
 
 ## Where the build differs from the proposal, and what is not done
 
@@ -219,7 +230,7 @@ Not run.
 - No timed rehearsals and no backup screen recording.
 - Tested in Chromium only (headless); Firefox and Safari were not tried.
 - The `pip install` and `--download` steps of the fresh-clone path need internet and were not run here (see "Fresh clone").
-- The hosted copy needs GitHub Pages switched on for the repository (Settings, Pages, deploy from branch `main`, folder `/`) if it is not on already.
+- GitHub Pages is not switched on yet: in the repository, Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`, Save. The repository already has `.nojekyll`, so the files are served as they are.
 
 ## Files
 

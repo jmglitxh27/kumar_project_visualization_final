@@ -1,0 +1,46 @@
+{
+ "generated": "2026-11-30T05:48:01",
+ "source": "https://github.com/jmglitxh27/kumar_project_visualization_final.git",
+ "steps": [
+  {
+   "what": "git clone into an empty folder (https://github.com/jmglitxh27/kumar_project_visualization_final.git)",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "what": "the clone has the page, the vendored Plotly, the data bundle, the preparation script and the pinned requirements",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "what": "raw PhysioNet records and the 20 MB per-seed runs are not committed",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "what": "served by a local static server and opened in a clean browser profile: nine views drawn, Web Worker running, CSV files fetched, no errors",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "what": "observation mode works in the clone (the committed ECG excerpt)",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "what": "prepare_data.py runs in the clone from the raw records (19 s)",
+   "passed": true,
+   "note": ""
+  },
+  {
+   "what": "the files it writes are identical to the committed ones (provenance apart from its time and commit columns)",
+   "passed": true,
+   "note": "identical: ATTRIBUTION.md, design_map.csv, ecg_excerpts.csv, filter_response.csv, manifest.json, nc5.json, provenance.csv, trace_observation.csv, trace_simulation.csv"
+  },
+  {
+   "what": "pip install -r data-prep/requirements.txt and prepare_data.py --download",
+   "passed": null,
+   "note": "they need internet, which this workspace does not have"
+  }
+ ]
+}

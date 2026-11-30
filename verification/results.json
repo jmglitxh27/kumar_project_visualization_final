@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T05:40:25.602774+00:00",
+ "generated": "2026-11-30T05:48:12.208941+00:00",
  "python": "3.13.18",
  "numpy": "2.5.3",
  "scipy": "1.18.1",
@@ -870,33 +870,33 @@
    "id": "SPEED-core",
    "what": "JS core recompute after a 'sigmaChange' (median of repeats, ms); the whole page must update within 100 ms",
    "tolerance": 100,
-   "measured": 11.964345999999978,
+   "measured": 12.117968999999903,
    "passed": true,
-   "note": "max 28.1 ms"
+   "note": "max 24.2 ms"
   },
   {
    "id": "SPEED-core",
    "what": "JS core recompute after a 'cutoffChange' (median of repeats, ms); the whole page must update within 100 ms",
    "tolerance": 100,
-   "measured": 5.265871000000061,
+   "measured": 6.027497999999923,
    "passed": true,
-   "note": "max 18.6 ms"
+   "note": "max 18.5 ms"
   },
   {
    "id": "SPEED-core",
    "what": "JS core recompute after a 'interfererChange' (median of repeats, ms); the whole page must update within 100 ms",
    "tolerance": 100,
-   "measured": 14.663908999999876,
+   "measured": 18.053789999999935,
    "passed": true,
-   "note": "max 23.4 ms"
+   "note": "max 30.7 ms"
   },
   {
    "id": "SPEED-core",
    "what": "JS core recompute after a 'mapRecompute' (median of repeats, ms); the whole page must update within 100 ms",
    "tolerance": 100,
-   "measured": 1.436627000000044,
+   "measured": 2.106858999999986,
    "passed": true,
-   "note": "max 2.8 ms"
+   "note": "max 3.3 ms"
   },
   {
    "id": "MC-CELL",

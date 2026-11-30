@@ -77,6 +77,8 @@ python -m http.server 8000                             # a local static server
 
 The data bundle in `data/` is committed, so the page also runs without the first four steps: serve the folder, or open `index.html` straight from disk (it then reads `data/bundle.js`, the same CSV text). After loading, the page makes no network request.
 
+Hosted copy (once GitHub Pages is on for this repository, branch `main`, folder `/`): https://jmglitxh27.github.io/kumar_project_visualization_final/ . The release that matches this README is tag `v1.0.0`.
+
 ## The nine views
 
 Each view has a headline that states the takeaway, a "Look for" line, an illustrated picture that explains the idea in everyday terms, the chart the proposal specifies with lettered callouts, a "How to read this" strip, a live readout, a one-sentence text summary, a data table, CSV download, and its fidelity statement and parameter-mapping audit. Colours: blue the wanted tone, orange the unwanted tone, grey the noise, navy what the sensor records, green the result after filtering, magenta the filter.
@@ -159,7 +161,7 @@ The browser test reads these numbers off the page; `verify.py` recomputes them w
 - No timed rehearsals and no backup screen recording.
 - Tested in Chromium only (headless); Firefox and Safari were not tried.
 - The `pip install` and `--download` steps of the fresh-clone path need internet and were not run here (see "Fresh clone").
-- The hosted copy needs GitHub Pages switched on for the repository (Settings, Pages, deploy from branch `main`, folder `/`) if it is not on already.
+- GitHub Pages is not switched on yet: in the repository, Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`, Save. The repository already has `.nojekyll`, so the files are served as they are.
 
 ## Files
 
