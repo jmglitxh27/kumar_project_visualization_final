@@ -12,3 +12,6 @@ report/*.aux
 report/*.log
 report/*.out
 report/main.pdf
+
+# Vercel build output (vercel.json copies the static site here)
+public/

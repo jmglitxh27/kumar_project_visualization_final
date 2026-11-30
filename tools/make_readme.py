@@ -77,7 +77,7 @@ python -m http.server 8000                             # a local static server
 
 The data bundle in `data/` is committed, so the page also runs without the first four steps: serve the folder, or open `index.html` straight from disk (it then reads `data/bundle.js`, the same CSV text). After loading, the page makes no network request.
 
-Hosted copy: the page is a static site, deployed on Vercel from this repository. `vercel.json` selects no framework, no install step and no build step, and `.vercelignore` leaves the Python preparation and check code out of the deployment. GitHub Pages (branch `main`, folder `/`) works the same way. The release that matches this README is tag `v1.0.0`.
+Hosted copy: the page is a static site, deployed on Vercel from this repository. `vercel.json` selects no framework and no install step; its build step only copies the page (`index.html`, `css/`, `js/`, `vendor/`, `data/`) into `public/`, which Vercel serves. `.vercelignore` leaves the Python preparation and check code out of the upload. GitHub Pages (branch `main`, folder `/`) works the same way. The release that matches this README is tag `v1.0.0`.
 
 Final report (LaTeX, IEEE format, Overleaf-ready): `report/main.tex` with its figures in `report/figs/`; `tools/report_data.py` and `tools/ecg_summary.py` write the extra numbers it quotes.
 
@@ -186,7 +186,7 @@ tests/                             browser_tests.py, fresh_clone.py, results.jso
 tools/                             compare_results.py, make_readme.py, ecg_summary.py, report_data.py
 docs/evaluation/                   first-glance and task sheets, results and change-log templates
 defaults.json                      the default state Reset must restore
-vercel.json, .vercelignore         static deployment on Vercel (no framework, no build)
+vercel.json, .vercelignore         static deployment on Vercel (copies the page into public/)
 report/                            final report: main.tex (IEEEtran, Overleaf), figs/ (screenshots, plot data)
 ```
 
