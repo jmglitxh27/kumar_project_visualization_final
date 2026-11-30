@@ -1,0 +1,10 @@
+# The live site is static: index.html, css/, js/, vendor/ and data/.
+# Python code (data preparation, checks, report tools) is not part of the website.
+data-prep/
+verification/
+tests/
+tools/
+report/
+docs/
+*.py
+data/ensemble_runs.csv
