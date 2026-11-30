@@ -20,7 +20,9 @@ python -m http.server 8000                             # a local static server
 
 The data bundle in `data/` is committed, so the page also runs without the first four steps: serve the folder, or open `index.html` straight from disk (it then reads `data/bundle.js`, the same CSV text). After loading, the page makes no network request.
 
-Hosted copy (once GitHub Pages is on for this repository, branch `main`, folder `/`): https://jmglitxh27.github.io/kumar_project_visualization_final/ . The release that matches this README is tag `v1.0.0`.
+Hosted copy: the page is a static site, deployed on Vercel from this repository. `vercel.json` selects no framework, no install step and no build step, and `.vercelignore` leaves the Python preparation and check code out of the deployment. GitHub Pages (branch `main`, folder `/`) works the same way. The release that matches this README is tag `v1.0.0`.
+
+Final report (LaTeX, IEEE format, Overleaf-ready): `report/main.tex` with its figures in `report/figs/`; `tools/report_data.py` and `tools/ecg_summary.py` write the extra numbers it quotes.
 
 ## The nine views
 
@@ -230,7 +232,7 @@ The browser test reads these numbers off the page; `verify.py` recomputes them w
 - No timed rehearsals and no backup screen recording.
 - Tested in Chromium only (headless); Firefox and Safari were not tried.
 - The `pip install` and `--download` steps of the fresh-clone path need internet and were not run here (see "Fresh clone").
-- GitHub Pages is not switched on yet: in the repository, Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`, Save. The repository already has `.nojekyll`, so the files are served as they are.
+- The live deployment is set up from your Vercel account (import this repository; `vercel.json` makes it a static site). Put its address in this README and in `report/main.tex` (the `\site` macro).
 - The release tag `v1.0.0` is not on GitHub yet (this workspace may push branches but not tags): Releases, "Draft a new release", choose a tag, type `v1.0.0`, target `main`, Publish.
 
 ## Files
@@ -248,11 +250,13 @@ js/app.js                          page assembly, controls, playback, keyboard, 
 vendor/                            Plotly.js 3.1.2 (MIT licence)
 data/                              the data bundle (CSV + bundle.js + nc5.json + ATTRIBUTION.md)
 data-prep/                         prepare_data.py, aggregate.sql (DuckDB), lightwave_to_wfdb.py, requirements.txt
-verification/                      verify.py, js_checks.mjs, results.json, comparison.json
+verification/                      verify.py, js_checks.mjs, results.json, comparison.json, ecg_summary.json/.csv
 tests/                             browser_tests.py, fresh_clone.py, results.json, fresh_clone.json, screenshots/
-tools/                             compare_results.py, make_readme.py
+tools/                             compare_results.py, make_readme.py, ecg_summary.py, report_data.py
 docs/evaluation/                   first-glance and task sheets, results and change-log templates
 defaults.json                      the default state Reset must restore
+vercel.json, .vercelignore         static deployment on Vercel (no framework, no build)
+report/                            final report: main.tex (IEEEtran, Overleaf), figs/ (screenshots, plot data)
 ```
 
 ## Reproduce the checks

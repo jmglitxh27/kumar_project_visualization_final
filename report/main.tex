@@ -1,0 +1,694 @@
+% Project 2 final report. IEEE conference format (IEEEtran), same as the proposal.
+% Compile with pdfLaTeX (Overleaf default): pdflatex main && pdflatex main
+% Red bracketed text (\fillin) marks what only the author can supply: participant results, peer comments, review.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}      % sans serif in the diagrams
+\renewcommand{\ttdefault}{lmtt}       % Latin Modern typewriter (scalable in T1)
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{textcomp}
+\usepackage{url}
+\usepackage{listings}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\lstset{basicstyle=\ttfamily\fontsize{6.5}{7.5}\selectfont,breaklines=true,columns=fullflexible,keepspaces=true,
+        frame=tb,framerule=0.3pt,aboveskip=4pt,belowskip=4pt,xleftmargin=2pt,xrightmargin=2pt}
+\hyphenation{signal-processing zero-phase Butter-worth}
+
+% role colours used on the page
+\definecolor{want}{HTML}{1D5FBF}\definecolor{unwant}{HTML}{B85000}\definecolor{noisec}{HTML}{6B7280}
+\definecolor{obsc}{HTML}{14213D}\definecolor{filt}{HTML}{177A42}\definecolor{filterc}{HTML}{A8157A}
+\definecolor{lane}{HTML}{F3F5F8}
+
+\newcommand{\fillin}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\reportdate}{November 30, 2026}   % change to the submission date
+\newcommand{\repo}{\url{https://github.com/jmglitxh27/kumar_project_visualization_final}}
+\newcommand{\site}{\fillin{your vercel.app link}}   % replace with \url{https://...vercel.app/} once the deployment is live
+
+\begin{document}
+\title{From Noise to Signal: Why Filters Work\\and When They Cannot\\{\large Project 2 Final Report}}
+\author{\IEEEauthorblockN{Alejandro Chavez-Mayoral}
+\IEEEauthorblockA{Solo project for Dynamic Scientific Storytelling, Project 2 final report, \reportdate\\
+Repository: \repo\quad Live page: \site}}
+\maketitle
+
+\begin{abstract}
+When can a digital filter recover a signal buried in noise, and what does the recovery cost? Project 2 answers this for undergraduates with a computing or math background and no signal-processing course. It extends my Project 1 filter demo into nine coordinated views on one shared state, in three steps: what you start with, how the filter works, and what it costs and when it fails. Each view pairs the chart specified in my proposal with an illustrated picture that explains the same idea in everyday terms. A simulation mode uses the Project 1 model; an observation mode runs the same views on real ECG recordings with real noise from PhysioNet. Every number the page shows is recomputed independently: 64 of 64 numerical checks against NumPy and SciPy pass, 97 of 97 browser checks pass, and 8 of 8 values read off the page agree with SciPy to the digits shown. At the default setting the median error over 30 noise runs falls from 0.494 to 0.1006 (4.9 times), and the closed-form expected error agrees with the 30-run Monte Carlo median within 1\% in 98.6\% of the 9,696 map cells and within the interquartile range in 99.8\%. On real ECG the same filter changes the error by less than 4\% for every noise type at 6 dB, because 93 to 99.8\% of the noise power lies below the cutoff, inside the heartbeat's own band. \fillin{One sentence on the participant evaluation once it has been run: n participants, task success, clarity ratings.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+digital filtering, Butterworth filter, coordinated views, explorable explanation, uncertainty, ECG, verification
+\end{IEEEkeywords}
+
+\section{Introduction}\label{sec:intro}
+\textbf{The problem.} Filtering is often taught as a recipe: pick a cutoff, and the noise goes away. Learners rarely see why a cutoff works, what it costs, or when no cutoff can work. Project 1 told the basic story with one simulated record, one random seed and six separate plots. Its own limits were stationary tones, white noise, no measured data, offline zero-phase filtering only, and no uncertainty.
+
+\textbf{Objectives (from the proposal).} After using the page, a learner should be able to (O1) explain $x = s + i + n$ and find each term in the time record and in the spectrum; (O2) predict from a response curve what a filter keeps and removes; (O3) name the three costs of filtering: attenuation of the target, residual noise, and delay or ringing; (O4) identify settings where filtering fails and say why; and (O5) tell simulation from observation and say what real ECG noise adds.
+
+\textbf{What was built.} One static web page with nine linked views (Figs.~\ref{fig:step1}--\ref{fig:step3}), a data bundle prepared offline in Python with DuckDB, a Web Worker for the ensemble and Monte Carlo work, and a verification suite that recomputes every displayed number. The page follows the storyboard, headlines, ``Look for'' lines, lettered callouts, colour rules and coordination table of the proposal. It applies the proposal's plain-language rules (the response to peer feedback F5), and, after a further request for visuals that look less like textbook graphs, each view also has an illustrated picture next to its chart (Section~\ref{sec:views}).
+
+\textbf{This report} describes the data and model (Section~\ref{sec:model}), the architecture and pipeline (Section~\ref{sec:arch}), the nine views (Section~\ref{sec:views}), the verification results and what they show about filtering (Section~\ref{sec:results}), the audience evaluation (Section~\ref{sec:eval}), and where the build differs from the proposal (Section~\ref{sec:dev}). Every number in it comes from a results file in the repository; the file is named where the number appears.
+
+\section{Related Work and Design Principles}\label{sec:related}
+The signal-processing basis is standard: discrete-time filtering \cite{r1}, Butterworth's maximally flat design \cite{r2}, windowed spectra \cite{r4} and Welch's averaged periodogram \cite{r3}. NumPy and SciPy \cite{r5,r6} are the independent reference for every JavaScript calculation. The real data come from the MIT-BIH Noise Stress Test Database \cite{r7,r8} and the MIT-BIH Arrhythmia Database \cite{r9} on PhysioNet \cite{r10}.
+
+The page is an explorable explanation in Victor's sense \cite{r11}: every claim rests on a model the reader can change. Three IEEE VIS 2026 works shaped concrete features. From Saharan \emph{et al.} \cite{r14}, each view carries a one-line \emph{fidelity statement}, and each animation names the model variable that drives it, so motion shows a mechanism and is not decoration. From Fygenson \emph{et al.} \cite{r15}, statistical variability (the 30-run band, the interquartile range) is drawn in the same view as the estimate it qualifies, and labelled as what it is (``median error, not a confidence interval''). From Hull and Walny \cite{r16}, each view has a \emph{parameter-mapping audit}: what the encoding gains, what it loses, and which false structure it risks, with the fix drawn on the chart (for example the $\Delta f$ bar in view 4, which keeps window smearing from looking like physical bandwidth).
+
+\section{Data and Model}\label{sec:model}
+Every view carries a badge: \textbf{Simulation} or \textbf{Observation (real ECG)}. View 6 depends only on the filter design and is badged ``Filter (both modes)''; view 9 is the tone-model map and stays Simulation.
+
+\subsection{Simulation model}
+The Project 1 model is kept and extended. With sampling rate $F_s = 8{,}000$ Hz and $N = 8{,}192$ samples,
+\begin{equation}
+x[n] = \underbrace{A_T \sin(\omega_T n)}_{s[n]} + \underbrace{A_I \sin(\omega_I n)}_{i[n]} + \sigma\, w[n],\qquad \omega = 2\pi f/F_s,
+\label{eq:model}
+\end{equation}
+with the wanted tone $f_T = 440$ Hz, $A_T = 1$; the unwanted tone $f_I = 1{,}200$ Hz by default (gap 760 Hz), $A_I = 0.6$; noise level $\sigma = 0.25$; and $w[n]$ standard Gaussian. The default trace uses seed 2026 and Project 1's generator (mulberry32 with Box--Muller), which reproduces Project 1's printed sample row and its RMSE 0.4910 $\to$ 0.0998 (check P1, Table~\ref{tab:checks}). The ensemble uses seeds 3000 to 3029 ($K = 30$). In view 4 the unwanted tone can drift from 1,200 to 700 Hz to show a non-stationary case.
+
+\textbf{Filter.} A Butterworth low-pass of order $N_o$ (1 to 8) and cutoff $f_c$, designed by the bilinear transform and run in second-order sections. Its squared magnitude in closed form is
+\begin{equation}
+G(\omega) = |H(e^{j\omega})|^2 = \frac{1}{1 + \left(\tan(\omega/2)\,/\,\tan(\omega_c/2)\right)^{2N_o}} .
+\label{eq:gain}
+\end{equation}
+Applied forward and backward (SciPy's \file{sosfiltfilt} with odd padding), the filter has zero phase and gain $G$, the ``share that gets through'' in view 5. Applied once (causally) it has gain $|H| = \sqrt{G}$ and group delay $\tau(\omega) = -\,d\arg H(e^{j\omega})/d\omega$, the cost shown in views 5 and 7. The poles are the analog Butterworth poles $s_k = \Omega_c\, e^{j\pi(2k+N_o-1)/(2N_o)}$, $\Omega_c = 2\tan(\omega_c/2)$, mapped by $z_k = (1 + s_k/2)/(1 - s_k/2)$; the zeros sit at $z = -1$ (view 6).
+
+\textbf{Error.} Over the scored samples $S$ (the first and last 512 are drawn hatched and not scored, $M = |S| = 7{,}168$),
+\begin{equation}
+\mathrm{RMSE} = \Bigl(\tfrac{1}{M}\textstyle\sum_{n \in S} (y[n] - s[n])^2\Bigr)^{1/2}.
+\label{eq:rmse}
+\end{equation}
+
+\textbf{Expected error in closed form (view 9).} For the zero-phase filter in steady state, the error is the tones' leftover plus filtered noise:
+\begin{equation}
+\mathbb{E}\,[\mathrm{RMSE}^2] \approx \tfrac{1}{M}\textstyle\sum_{n\in S}\bigl(a\sin\omega_T n + b\sin\omega_I n\bigr)^2 + \sigma^2\eta ,
+\label{eq:expected}
+\end{equation}
+with $a = A_T\,(G(\omega_T) - 1)$, $b = A_I\, G(\omega_I)$ and the noise-power gain $\eta = \frac{1}{\pi}\int_0^{\pi} G(\omega)^2\, d\omega$ (Simpson's rule, 4,096 intervals). The tone term is summed exactly over the scored window, so tones that coincide (gap 0) add coherently; the pilot version without this term gave 0.427 instead of 0.412 there and was corrected during the proposal. The page shows $\sqrt{\cdot}$ of (\ref{eq:expected}).
+
+\textbf{Signal-to-noise ratio and spectra.} The input SNR is $10\log_{10}(P_s/P_{x-s})$; at the default it is 3.17 dB (view 1 shows ``3.2 dB''). Spectra use a Hann window; the spectrogram (view 4) uses 75\% overlap and shows its frequency resolution $\Delta f = F_s/L$ (256 samples $\to$ 31.25 Hz, 32 ms).
+
+\subsection{Observation mode (real ECG)}
+The reference $c[n]$ is a 10~s excerpt (330 to 340~s) of MIT-BIH Arrhythmia records 118 or 119 at 360 Hz. The noise $v[n]$ is baseline wander (\file{bw}), electrode motion (\file{em}) or muscle artifact (\file{ma}) from the Noise Stress Test Database over the same seconds. The page builds the mixture itself:
+\begin{equation}
+x[n] = c[n] + g\,(v[n]-\bar v),\qquad g = \sqrt{\frac{P_c}{P_v\,10^{\mathrm{SNR}/10}}},
+\label{eq:mix}
+\end{equation}
+with $P_c$, $P_v$ the mean-removed powers over the excerpt, for SNR $\in\{24, 18, 12, 6, 0, -6\}$ dB. The ``clean'' trace is the recorded reference, which carries its own small noise, so errors mean \emph{distance to the reference record}, and the page says so. The first and last second are not scored; the slowest filter offered (order 8 at 5 Hz) settles within 0.97~s (\file{nc5.json}). Switching mode keeps the same digital filter: the cutoff keeps its share of the sampling rate, so 700 Hz at 8,000 Hz becomes 31.5 Hz at 360 Hz and the poles do not move. In this mode the spectrum band of view 3 comes from 13 Welch segments (512 samples, 50\% overlap) and is hatched, because it is a spread over time within one record, not over noise runs.
+
+\subsection{Data bundle}
+The preparation script writes the files the page loads (Table~\ref{tab:data}). Raw PhysioNet records and the 20 MB per-run file are not committed; the excerpts are, with attribution under the Open Data Commons Attribution License 1.0 \cite{r8,r9}.
+
+\begin{table}[!t]
+\caption{Data bundle written by \file{data-prep/prepare_data.py}}
+\label{tab:data}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{2.75cm}r>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{File} & \textbf{Rows} & \textbf{Content} \\
+\midrule
+\file{trace_simulation.csv} & 8,192 & seed-2026 trace: reference, interference, noise, observed, filtered, scored flag \\
+\file{trace_observation.csv} & 3,600 & default ECG mixture (118 + em, 6 dB) and its filtered version \\
+\file{ecg_excerpts.csv} & 3,600 & records 118, 119; noise bw, em, ma; published 118e06 (mV) \\
+\file{design_map.csv} & 9,696 & per map cell: expected error, Monte Carlo median and quartiles, $n=30$ \\
+\file{filter_response.csv} & 4,656 & gain (dB) and group delay (ms) per design and frequency \\
+\file{provenance.csv} & 37 & per bundle: records, SNR, seeds, source, licence, git hash, script version \\
+\file{nc5.json} & -- & mixer checks: 36 SNR cases, 118e06 comparison, settling times \\
+\file{ensemble_runs.csv} & 291,960 & per seed and design point (not committed; input to DuckDB) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Architecture and Pipeline}\label{sec:arch}
+\subsection{Offline pipeline and checks}
+Fig.~\ref{fig:pipeline} shows how data and checks flow. The preparation script reads the records with \file{wfdb} \cite{r20}, builds all 36 mixtures, runs the 30-run Monte Carlo for every map cell and the ECG cutoff sweep, and aggregates the runs with the DuckDB SQL in \file{aggregate.sql} \cite{r21}:
+\begin{lstlisting}[language=SQL]
+SELECT r.cutoff_hz, r.gap_hz, e.rmse_expected,
+       quantile_cont(r.rmse_after, 0.50) AS rmse_mc_median,
+       quantile_cont(r.rmse_after, 0.25) AS rmse_mc_q1,
+       quantile_cont(r.rmse_after, 0.75) AS rmse_mc_q3, count(*) AS n_seeds
+FROM ensemble_runs r JOIN expected e USING (cutoff_hz, gap_hz)
+WHERE r.mode = 'simulation' GROUP BY ALL;
+\end{lstlisting}
+Three scripts then check the page: \file{verify.py} recomputes every quantity with NumPy and SciPy and writes \file{verification/results.json}; \file{browser_tests.py} drives the real page in Chromium with mouse and keyboard and writes \file{tests/results.json} in the same shape; \file{compare_results.py} compares the numbers the page prints with SciPy. \file{make_readme.py} writes the README tables from these files, so the README cannot claim a result the files do not hold.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  box/.style={draw=#1, fill=white, rounded corners=2pt, align=center, inner sep=3pt, minimum height=10mm, text width=25mm, line width=0.6pt},
+  box/.default=obsc,
+  arr/.style={-{Stealth[length=2mm]}, line width=0.7pt, draw=obsc},
+  lbl/.style={font=\sffamily\tiny, fill=white, inner sep=1pt}]
+% lanes
+\fill[lane] (-1.9,1.0) rectangle (18.6,-2.55);
+\fill[lane!60!white] (-1.9,-2.75) rectangle (18.6,-4.45);
+\node[rotate=90, font=\sffamily\scriptsize\bfseries, text=obsc] at (-1.55,-0.8) {Offline preparation (Python, once)};
+\node[rotate=90, font=\sffamily\scriptsize\bfseries, text=obsc] at (-1.55,-3.6) {Checks, release};
+% preparation
+\node[box=want] (phys) at (0,0) {\textbf{PhysioNet}\\MIT-BIH 118, 119\\NSTDB bw, em, ma};
+\node[box] (wfdb) at (3.2,0) {\textbf{wfdb read}\\10 s excerpt,\\330--340 s, 360 Hz};
+\node[box=filt] (mix) at (6.4,0) {\textbf{Mixer} (\ref{eq:mix})\\36 cases; NC5 vs\\published 118e06};
+\node[box=want] (p1) at (0,-1.6) {\textbf{Project 1 model}\\440 + 1,200 Hz + noise\\seeds 2026, 3000--3029};
+\node[box] (mc) at (3.2,-1.6) {\textbf{Monte Carlo}\\9,696 cells $\times$ 30 runs\\+ ECG cutoff sweep};
+\node[box=noisec] (runs) at (6.4,-1.6) {\file{ensemble_runs.csv}\\291,960 rows\\(not committed)};
+\node[box=unwant] (duck) at (9.6,-1.6) {\textbf{DuckDB SQL}\\\file{aggregate.sql}\\median, quartiles};
+\node[box=obsc, text width=27mm, minimum height=24mm] (bundle) at (12.9,-0.8) {\textbf{Data bundle} \file{data/}\\six CSV files,\\\file{nc5.json},\\\file{manifest.json},\\\file{bundle.js}};
+\node[box=filterc, text width=27mm, minimum height=24mm] (page) at (16.4,-0.8) {\textbf{Browser page}\\\file{index.html} + \file{js/}\\Plotly 3.1.2 (vendored)\\Web Worker\\no requests after load};
+% checks
+\node[box] (ver) at (3.2,-3.6) {\file{verify.py}\\NumPy 2.5.3, SciPy 1.18.1\\64 checks};
+\node[box] (bt) at (6.4,-3.6) {\file{browser_tests.py}\\Playwright, Chromium\\97 checks};
+\node[box] (cmp) at (9.6,-3.6) {\file{compare_results.py}\\page vs SciPy, 8 values\\\file{fresh_clone.py}};
+\node[box] (readme) at (12.9,-3.6) {\file{make_readme.py}\\README tables from\\the results files};
+\node[box=filterc] (gh) at (16.4,-3.6) {\textbf{GitHub} repository\\tag \file{v1.0.0}\\$\to$ Vercel (static)};
+% arrows
+\draw[arr] (phys) -- (wfdb); \draw[arr] (wfdb) -- (mix);
+\draw[arr] (mix.east) -- ++(1.0,0) |- ([yshift=5mm]bundle.west);
+\draw[arr] (p1) -- (mc); \draw[arr] (mc) -- (runs); \draw[arr] (runs) -- (duck);
+\draw[arr] (duck.east) -- node[lbl, above]{\file{design_map.csv}} ([yshift=-8mm]bundle.west);
+\draw[arr] (p1.north east) ++(-0.2,0) -- ++(0,0.25) -| ([xshift=-0.55cm]bundle.west) -- (bundle.west) node[lbl, pos=0.25, above]{traces, filter response};
+\draw[arr] (bundle) -- node[lbl, above]{fetch CSV} (page);
+\draw[arr] (bundle.south) ++(-0.6,0) -- ++(0,-0.6) -| (ver.north);
+\draw[arr] (page.south) ++(-0.4,0) -- ++(0,-0.95) -| (bt.north);
+\draw[arr] (ver) -- (bt); \draw[arr] (bt) -- (cmp); \draw[arr] (cmp) -- (readme); \draw[arr] (readme) -- (gh);
+\draw[arr, dashed] (gh.north) -- node[lbl, right]{static hosting} (page.south);
+\end{tikzpicture}}
+\caption{Data and verification pipeline. Top: the offline preparation that turns PhysioNet records and the Project 1 model into the data bundle the page loads. Bottom: the scripts that recompute every displayed number and write the results files the README and this report quote.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Runtime architecture}
+Fig.~\ref{fig:arch} shows the page at run time. One state object in \file{store.js} holds every parameter in the storyboard. Views never talk to each other: a view reads the state, draws, and sends an action such as ``set cutoff to 600''. The store applies it, looks up the views that depend on the changed key in the coordination table \file{DEPS} (Table~\ref{tab:coord}), and asks only those views to render. The table is both the specification and the test list: the browser test changes each key with real input and checks that the listed views re-render and that every other view's DOM stays byte-identical.
+
+Three choices keep slider drags responsive. The model layer caches per-design results, using linearity: $F(s + i + \sigma w) = F(s+i) + \sigma F(w)$, so a new noise level reuses the filtered noise. Views on screen render at once and off-screen views on the next animation frame (an \file{IntersectionObserver} tracks visibility). The 30-run ensemble and the Monte Carlo check of a map cell run in a Web Worker started from a Blob, so the page also works opened from disk; a newer request replaces an older one, and the result arrives as a new version of \file{ensSpec}, \file{ensMet} or \file{mc}, which redraws only the views that use it (Fig.~\ref{fig:seq}).
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  box/.style={draw=#1, fill=white, rounded corners=2pt, align=center, inner sep=3pt, minimum height=9mm, text width=24mm, line width=0.6pt},
+  box/.default=obsc, arr/.style={-{Stealth[length=2mm]}, line width=0.7pt, draw=obsc},
+  lbl/.style={font=\sffamily\tiny, fill=white, inner sep=1pt, align=center}]
+\node[box=noisec, text width=58mm] (reader) at (2.9,2.2) {\textbf{Reader}: pointer, keyboard, global controls, Play/Step/Reset};
+\node[box=want] (views) at (0,0) {\textbf{Views 1--9}\\\file{views_a/b/c.js}\\+ \file{pictures.js}};
+\node[box=filterc] (store) at (2.9,-2.1) {\textbf{Store} \file{store.js}\\one state object,\\\file{DEPS}, versions};
+\node[box=filt] (model) at (5.8,0) {\textbf{Model} \file{model.js}\\memo cache,\\worker client};
+\node[box, text width=31mm] (plot) at (0,-4.2) {\textbf{Drawing}\\Plotly: views 1, 3, 4, 8, 9\\SVG: 2, 5, 6, 7 + pictures};
+\node[box] (dsp) at (5.8,-2.1) {\textbf{DSP core} \file{dsp.js}\\pure functions};
+\node[box=unwant] (worker) at (5.8,-4.2) {\textbf{Web Worker}\\30-run ensemble,\\Monte Carlo cell};
+\node[box] (data) at (9.5,0) {\textbf{Data} \file{data.js}\\CSV or \file{bundle.js}};
+\draw[arr] (reader.south -| views.north) -- node[lbl, left]{input} (views.north);
+\draw[arr] (views.south) ++(0.3,0) |- node[lbl, pos=0.25, right]{action} ([yshift=2mm]store.west);
+\draw[arr] ([yshift=-2mm]store.west) -| node[lbl, pos=0.75, left]{render\\$\mathrm{DEPS}[key]$} ([xshift=-3mm]views.south);
+\draw[arr] (views.east) -- node[lbl, above]{read derived data} (model.west);
+\draw[arr] (data.west |- 0,0.2) -- ([yshift=2mm]model.east); \draw[arr] (model) -- (dsp);
+\draw[arr] ([yshift=-2mm]model.east) -- (7.6,-0.2) |- node[lbl, pos=0.25, right]{post-\\Message} (worker.east);
+\draw[arr] (worker.west) -| node[lbl, pos=0.3, below]{result $\to$ new version} (store.south);
+\draw[arr] (views) -- (plot);
+\end{tikzpicture}}
+\caption{Run-time architecture. Views send actions to the store and never to each other; the store re-renders only the views listed for the changed key; heavy work runs in a Web Worker whose results come back as new state versions.}
+\label{fig:arch}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  head/.style={draw=obsc, fill=lane, rounded corners=2pt, align=center, minimum width=15mm, minimum height=7mm, inner sep=2pt},
+  msg/.style={-{Stealth[length=1.8mm]}, line width=0.65pt},
+  lbl/.style={font=\sffamily\tiny, fill=white, inner sep=1pt, align=center}]
+\foreach \x/\n/\t in {0/r/Reader, 1.9/v5/View 5, 3.8/st/Store, 5.7/on/Views on screen, 7.6/wk/Worker}
+  { \node[head] (\n) at (\x,0) {\t}; \draw[noisec, dashed] (\x,-0.4) -- (\x,-6.1); }
+\draw[msg, want] (0,-0.9) -- node[lbl, above]{drag cutoff line} (1.9,-0.9);
+\draw[msg, filterc] (1.9,-1.6) -- node[lbl, above]{\file{setFilter(fc)}} (3.8,-1.6);
+\draw[msg, filt] (3.8,-2.35) -- node[lbl, above]{render views 5, 6, 7, 8, 9} (5.7,-2.35);
+\node[lbl, text=filt] at (5.7,-2.85) {p95 64 ms (S1)};
+\draw[msg, unwant] (3.8,-3.4) -- node[lbl, above, pos=0.7]{ensemble metrics request} (7.6,-3.4);
+\draw[msg, unwant] (7.6,-4.4) -- node[lbl, above, pos=0.3]{result; \file{ensMet}\,+1} (3.8,-4.4);
+\draw[msg, filt] (3.8,-5.1) -- node[lbl, above]{redraw view 8} (5.7,-5.1);
+\node[lbl, text=unwant] at (5.5,-5.6) {request to redraw: p95 39 ms (S1b)};
+\node[lbl, text=noisec, align=left] at (1.9,-5.6) {off-screen views:\\next animation frame};
+\end{tikzpicture}}
+\caption{One cutoff drag, as measured by the browser test (\file{tests/results.json}): visible dependent views redraw with a 95th percentile of 64 ms over 113 drag steps; the 30-run metrics return from the worker and view 8 redraws with a 95th percentile of 39 ms. Target: 100 ms.}
+\label{fig:seq}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Coordination table (\file{DEPS} in \file{store.js}): the views that re-render when a state key changes}
+\label{tab:coord}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.05}
+\newcommand{\y}{\textcolor{filterc}{$\bullet$}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.15cm}ccccccccc}
+\toprule
+\textbf{State key (set in view)} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} \\
+\midrule
+data mode (1) & \y & \y & \y & \y & \y & & \y$^{a}$ & \y & \y \\
+$\sigma$, gap, ECG record, noise, SNR (1, global) & \y & \y & \y & \y & \y & & & \y & \y \\
+cutoff $f_c$ (5, 9, global) & & & & & \y & & & \y & \y \\
+normalized cutoff $\omega_c$ & & & & & & \y & \y & & \\
+order, family (global) & & & & & \y & \y & \y & \y & \y \\
+time window $W$ (1) & \y & \y & & \y & & & & \y & \\
+cursor (2, 8) & & \y & & \y & & & & \y & \\
+frequency band $B$ (3) & & & \y & \y & \y & & & & \\
+window length, drift (4) & & & & \y & & & & & \\
+gain scale, hovered pole (5, 6) & & & & & \y & & & & \\
+pulse width, causal/zero-phase (7) & & & & & & & \y & & \\
+layers, before/after (8) & & & & & & & & \y & \\
+map cell, Monte Carlo result (9) & & & & & & & & & \y \\
+ensemble spectrum (worker) & & & \y & & \y & & & & \\
+ensemble metrics (worker) & & & & & & & & \y & \\
+reduce motion (global) & & \y & & & \y & \y & \y & & \\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize $^{a}$ Added in the build: view 7's axis is in ms, and one sample lasts 22 times longer at 360 Hz, so it must change when the mode changes (Section~\ref{sec:dev}). A cutoff change sets both $f_c$ and $\omega_c$, so it reaches views 5 to 9; a map-cell click sets cutoff and gap and reaches all nine.}
+\end{table}
+
+\section{The Nine Views}\label{sec:views}
+Fig.~\ref{fig:flow} shows the story the views tell and how they write to the shared state. Each view card has the same parts, in the proposal's order: a number and name, a headline that states the takeaway, a ``Look for'' line, the illustrated picture, the specified chart with lettered callouts, a ``How to read this'' strip, a live readout, a one-sentence text summary for screen readers, a data table and CSV export, and the fidelity statement with the parameter-mapping audit (Fig.~\ref{fig:top}). Headlines and ``Look for'' lines that depend on the numbers are computed: in observation mode view 8 reads ``Here filtering barely changes the error.''
+
+\textbf{Plain language and the illustrated layer.} Peer feedback F5 asked for images that most people can interpret. The proposal answered with six rules, and the page follows all of them: one message per picture (the headline), one colour per role, labels on the curves instead of legends, everyday words first (``pitch'', ``share that gets through'', ``average error''), a reading guide in each figure, and text at print size. After the proposal I was asked again for visuals that look less like the graphs in a textbook \fillin{name who asked: instructor or classmates}. The proposal's charts are specified exactly, so I did not replace them; each view instead gets a picture above its chart that shows the same quantity as an everyday object (Figs.~\ref{fig:step1}--\ref{fig:step3}): three sources feeding one sensor (1), tip-to-tail addition on a number line at the cursor (2), a prism that splits the recording into pitches (3), the time-by-pitch box of one reading (4), a sieve whose gate lets tones through (5), each pole as a bell that rings longer near the edge (6), what a live monitor can and cannot see (7), the average error as a count of squares with the 30 runs as dots (8), and a pitch ruler that says where the cutoff sits (9). Every picture is computed from the same state as its chart, so it moves when the chart does.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\scriptsize,
+  view/.style={draw=#1, fill=white, rounded corners=2pt, align=center, text width=20mm, minimum height=12mm, line width=0.7pt},
+  view/.default=obsc,
+  w/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, draw=#1}, w/.default=obsc,
+  lbl/.style={font=\sffamily\tiny, align=center, inner sep=1pt}]
+\foreach \x/\lab in {0/{Step 1 $\cdot$ What you start with (demo act 1)}, 7.3/{Step 2 $\cdot$ How the filter works (act 2)}, 14.6/{Step 3 $\cdot$ What it costs, and when it fails (act 3)}}
+  { \fill[lane] (\x-0.2,0.95) rectangle (\x+6.9,-1.0); \node[font=\sffamily\scriptsize\bfseries, text=obsc, anchor=west] at (\x-0.15,1.2) {\lab}; }
+\node[view=want] (v1) at (1.05,0) {\textbf{1} Record explorer\\{\tiny buried in noise}};
+\node[view=want] (v2) at (3.35,0) {\textbf{2} Waves add\\{\tiny three waves added}};
+\node[view=want] (v3) at (5.65,0) {\textbf{3} Spectrum + band\\{\tiny tones are spikes}};
+\node[view=filterc] (v4) at (8.35,0) {\textbf{4} Spectrogram\\{\tiny tone slides down}};
+\node[view=filterc] (v5) at (10.65,0) {\textbf{5} Filter response\\{\tiny a gate on pitch}};
+\node[view=filterc] (v6) at (12.95,0) {\textbf{6} Pole--zero plane\\{\tiny inside = stable}};
+\node[view=filt] (v7) at (15.65,0) {\textbf{7} Delay, ringing\\{\tiny one pass runs late}};
+\node[view=filt] (v8) at (17.95,0) {\textbf{8} Reconstruction\\{\tiny error drops 5x}};
+\node[view=filt] (v9) at (20.25,0) {\textbf{9} Failure map\\{\tiny cutoff between tones}};
+\draw[filterc, line width=1.2pt, fill=filterc!8, rounded corners=3pt] (-0.2,-2.3) rectangle (21.5,-3.0);
+\node[font=\sffamily\scriptsize\bfseries, text=filterc] at (10.65,-2.65) {Shared state (one store): mode, $\sigma$, gap, SNR, cutoff, order, window $W$, band $B$, cursor, map cell, worker results};
+\foreach \v/\t in {v1/{mode, $W$, $\sigma$}, v2/{cursor}, v3/{band $B$}, v4/{window len.,\\drift (local)}, v5/{cutoff (drag)}, v6/{hovered\\pole}, v7/{pulse (local)}, v8/{cursor,\\layers}, v9/{cell: cutoff\\+ gap}}
+  { \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, line width=0.6pt, draw=obsc] (\v.south) -- node[lbl, fill=white, pos=0.5]{\t} (\v.south |- 0,-2.3); }
+\draw[w=noisec] (6.75,0) -- (7.05,0); \draw[w=noisec] (14.05,0) -- (14.35,0);
+\end{tikzpicture}}
+\caption{The story as built: nine views in the proposal's three steps, all reading and writing one shared state. Labels on the arrows name what each view writes; Table~\ref{tab:coord} lists what each view reads. ``Local'' controls change only their own view.}
+\label{fig:flow}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\textwidth]{figs/shots/top.png}
+\caption{The top of the page as built: question, colour key (blue wanted tone, orange unwanted tone, grey noise, navy recorded, green filtered, magenta filter), data panel, Play/Step/Reset, global controls, and the first view cards with badge, headline, ``Look for'' line, picture and lettered callouts. Screenshot at 1366 px, default state.}
+\label{fig:top}
+\end{figure*}
+
+\newcommand{\viewcell}[3]{\begin{minipage}[t]{0.322\textwidth}\centering
+  \includegraphics[width=\linewidth]{figs/shots/pic_view#1.png}\\[1pt]
+  \includegraphics[width=\linewidth]{figs/shots/chart_view#1.png}\\[1pt]
+  {\footnotesize\textbf{(#1) #2.} \emph{#3}}\end{minipage}}
+
+\begin{figure*}[!t]
+\centering
+\viewcell{1}{Record explorer}{The wanted tone is buried in noise.}\hfill
+\viewcell{2}{Waves add}{A recording is three waves added up.}\hfill
+\viewcell{3}{Spectrum with ensemble band}{In pitch view, the tones are spikes.}
+\caption{Step 1, what you start with (screenshots of the built page, simulation mode, defaults). Top of each column: the illustrated picture; below: the chart specified in the proposal, with its lettered callouts. View 1's brush (b) sets the window shown in views 2, 4 and 8; view 3's band is the 10th to 90th percentile over 30 noise runs.}
+\label{fig:step1}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\viewcell{4}{Spectrogram}{The unwanted tone slides down in pitch.}\hfill
+\viewcell{5}{Filter response}{The filter is a gate on pitch.}\hfill
+\viewcell{6}{Pole--zero plane}{Inside the circle, the filter is stable.}
+\caption{Step 2, how the filter works. View 4: cividis heat map from $-45$ to 0 dB with the true paths dashed and the $\Delta f$ bar. View 5: spectrum, share that gets through, and delay on one pitch axis; dragging the cutoff line changes views 5 to 9. View 6: poles ($\times$), four zeros at $-1$, and the order-8 ghost ($\circ$).}
+\label{fig:step2}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\viewcell{7}{Delay and ringing}{One pass runs late; two passes do not.}\hfill
+\viewcell{8}{Reconstruction}{After filtering, error drops about 5x.}\hfill
+\viewcell{9}{Failure map}{The cutoff must sit between the tones.}
+\caption{Step 3, what it costs and when it fails. View 7: impulse responses with the ``before the kick'' region and a 1.5 ms pulse that the one-pass filter delays by 0.62 ms. View 8: truth, recorded and filtered traces with the error strip and the median-error band. View 9: expected error over gap and cutoff (order 4) with contours at 0.1, 0.3 and 0.5, guide lines, the pilot cells (squares) and the current setting (diamond).}
+\label{fig:step3}
+\end{figure*}
+
+\begin{table*}[!t]
+\caption{The nine views as built}
+\label{tab:views}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{\#} & \textbf{Headline (Look for)} & \textbf{Chart} & \textbf{Picture} & \textbf{The reader can} \\
+\midrule
+1 & The wanted tone is buried in noise. (wiggles hide the blue dashed tone) & Plotly: whole record and zoomed window against the true tone; hatched edges & three sources feeding one sensor & switch mode, brush a window (mouse or keys), set the noise level \\
+2 & A recording is three waves added up. (at the dotted line, 1 + 2 + 3 = recording) & SVG: four lanes with + and =, scrolling with Play/Step & tip-to-tail addition at the cursor & play, step, move the cursor \\
+3 & In pitch view, the tones are spikes. (spikes above a quiet noise floor) & Plotly: median spectrum and 10--90\% band over 30 runs (Welch segments, hatched, on ECG) & a prism splitting the recording into pitches & brush a band; hover for linear amplitude \\
+4 & The unwanted tone slides down in pitch. (it slides toward the wanted tone) & Plotly heat map (cividis), true paths dashed, $\Delta f$ bar & the time-by-pitch box of each reading & window length 64--1,024; drift on/off \\
+5 & The filter is a gate on pitch. (98\% of the wanted tone passes, under 1\% of the unwanted) & SVG: spectrum, share that gets through (\% or dB), delay, one axis & the sieve: tones fall through the gate (animated) & drag the cutoff line; arrow keys \\
+6 & Inside the circle, the filter is stable. (a stronger filter sits nearer the edge) & SVG: poles glide, zeros at $-1$, ghost & each pole as a bell & hover or Tab to a pole; its angle marks view 5 \\
+7 & One pass runs late; two passes do not. (green starts before the kick) & SVG: impulse responses, pulse through both filters (animated) & what a live monitor can see & pulse width; causal, zero-phase or both \\
+8 & After filtering, error drops about 5x. (error 0.49 before, 0.10 after) & Plotly: truth, recorded, filtered; error strip with median band & error as squares; 30 runs as dots & layers; before/after; shared cursor \\
+9 & The cutoff must sit between the tones. (the pale valley is the sweet spot) & Plotly: expected error over gap $\times$ cutoff, contours, guide lines & a pitch ruler with a verdict & click a cell (or arrows + Enter): sets cutoff and gap everywhere, runs a 30-run check \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Motion.} The four animations of the proposal are built, each with one named driver and a displayed value (Table~\ref{tab:motion}). All start paused; Space plays or pauses, the arrow keys step, R resets. With \file{prefers-reduced-motion} or the visible ``Reduce motion'' box, parameter changes redraw at once, Play is disabled, and Step advances the waves and the pulse; the sieve keeps its static frame with the two dB values, as the proposal specifies.
+
+\begin{table}[!t]
+\caption{The four explanatory animations}
+\label{tab:motion}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\columnwidth}{l>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}}
+\toprule
+\textbf{View} & \textbf{Driver} & \textbf{Displayed value} & \textbf{Reduced motion} \\
+\midrule
+2 waves & time offset (ms) & $s$, $i$, $n$, $x$ at the cursor & Step frames \\
+5 sieve & cutoff, order & gain at 440 Hz and at the unwanted tone & static frame \\
+6 pole glide & order, cutoff & pole radius and angle & instant redraw \\
+7 pulse & time (ms) & measured delay (ms) & Step frames \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Accessibility.} Colour is never the only channel: series also differ by dash and direct label, and the heat maps use sequential colour-blind-safe maps with labelled bars. Every control and every view's cursor can be reached and used from the keyboard, targets are at least 24 by 24 CSS pixels at 390 px width, and each view has a text summary and a ``show data as table'' button. Measured results are in Table~\ref{tab:browser}. I report these as checks against WCAG 2.2 items \cite{r17}, not as a conformance claim.
+
+\section{Verification and Results}\label{sec:results}
+\subsection{Numerical correctness}
+Table~\ref{tab:checks} summarises \file{verification/results.json} (NumPy 2.5.3, SciPy 1.18.1, Python 3.13.18, Node 22.23.5; run \reportdate). All 64 checks pass. The JavaScript FFT, spectrogram, Butterworth design, zero-phase filtering and impulse responses agree with NumPy and SciPy to about $10^{-14}$, and the group delay to $5\times10^{-13}$ (relative), all well inside the $10^{-9}$ tolerance. NC4's stability check is pass/fail: the largest pole radius over its 24 designs is 0.985, inside the unit circle. Table~\ref{tab:nc1} gives the eight pilot cases of NC1.
+
+\begin{table}[!t]
+\caption{Numerical checks (\file{verification/results.json}); ``worst use'' is the largest measured value as a share of its tolerance}
+\label{tab:checks}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\columnwidth}{l>{\raggedright\arraybackslash}Xrr}
+\toprule
+\textbf{ID} & \textbf{What} & \textbf{n} & \textbf{Worst use} \\
+\midrule
+NC1 & closed-form expected error vs 60-run Monte Carlo median, 33 cases (JS and SciPy) & 3 & 79.5\% \\
+NC2 & Hann FFT amplitude vs NumPy, 4 parameter sets & 4 & $<$0.1\% \\
+NC3 & spectrogram vs \file{scipy.signal.spectrogram}, windows 64, 256, 1,024 & 6 & $<$0.1\% \\
+NC4 & filtered output, poles, group delay, gain, impulse responses; 24 designs & 7 & 0.1\% \\
+NC5 & ECG mixer: SNR in 36 cases, page vs NumPy, Welch band, filtered record & 5 & 2.1\% \\
+BC1--4 & cutoff limits; orders 1, 8, 0, 9; $\sigma = 0$; gap 0 and tone at cutoff & 10 & 26.6\% \\
+P1 & Project 1 reproduction: sample row 512, RMSE and SNR & 9 & 90.7\% \\
+QUOTE & numbers quoted in the proposal, recomputed & 10 & 62.4\% \\
+other & Monte Carlo cell, data bundle, pulse, core speed & 10 & 44.3\% \\
+\midrule
+ & \textbf{Total: 64 of 64 pass} & 64 & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!t]
+\caption{NC1 pilot cases: closed form (\ref{eq:expected}) against the median of 60 seeded runs}
+\label{tab:nc1}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{rrrrcccc}
+\toprule
+$f_T$ & $f_I$ & $f_c$ & $N_o$ & \textbf{Expected} & \textbf{JS MC (sd)} & \textbf{SciPy MC} & \textbf{Diff.} \\
+\midrule
+440 & 1,200 & 700 & 4 & 0.1004 & 0.1003 (0.0022) & 0.1003 & +0.12\% \\
+440 & 440 & 700 & 4 & 0.4126 & 0.4128 (0.0031) & 0.4137 & $-$0.27\% \\
+440 & 500 & 700 & 4 & 0.4122 & 0.4127 (0.0029) & 0.4121 & +0.02\% \\
+440 & 700 & 700 & 4 & 0.2347 & 0.2346 (0.0016) & 0.2346 & +0.02\% \\
+440 & 1,200 & 200 & 4 & 0.7080 & 0.7080 (0.0002) & 0.7080 & +0.01\% \\
+440 & 1,200 & 450 & 2 & 0.3460 & 0.3460 (0.0017) & 0.3457 & +0.10\% \\
+440 & 1,200 & 900 & 6 & 0.1148 & 0.1149 (0.0022) & 0.1153 & $-$0.44\% \\
+300 & 800 & 500 & 3 & 0.0904 & 0.0907 (0.0020) & 0.0906 & $-$0.17\% \\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\scriptsize Frequencies in Hz. Diff.: expected vs SciPy Monte Carlo. Largest difference over all 33 cases: 0.33\% (JS) and 0.45\% (SciPy), against the 1\% criterion.}
+\end{table}
+
+\textbf{The whole map.} NC1 tests 33 cases. The data bundle also holds a 30-run Monte Carlo for every one of the 9,696 map cells, so I compared the formula with it everywhere (\file{report/figs/data/map_agreement.json}). The median difference is 0.11\% and the 95th percentile 0.80\%; 98.6\% of cells are within 1\%. The other 131 cells (largest 1.25\%) all lie at cutoffs 980 to 1,160 Hz and gaps 810 to 1,000 Hz, and in each of them the formula is inside the Monte Carlo interquartile range, as it is in 99.8\% of all cells. Neighbouring cells share the same 30 seeds, so their Monte Carlo errors are correlated, which fits a patch of cells off by the same small amount; I read this as sampling error of a 30-run median, not a formula error, but I have not run more seeds to confirm it. Fig.~\ref{fig:slices} shows three slices.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=4.4cm, font=\scriptsize,
+  xlabel={filter cutoff (Hz)}, ylabel={error after filtering (a.u.)}, xmin=100, xmax=2000, ymin=0, ymax=0.75,
+  legend style={font=\tiny, at={(0.5,-0.3)}, anchor=north, legend columns=2, cells={anchor=west}, draw=none, /tiny/column 2/.style={column sep=6pt}},
+  grid=major, grid style={gray!20}, tick style={black!60}]
+\addplot[want, line width=1pt] table[x=cutoff_hz, y=ex_760, col sep=comma] {figs/data/map_slices.csv};
+\addlegendentry{gap 760 Hz (default): formula}
+\addplot[only marks, mark=o, mark size=1.3pt, want, each nth point=4] table[x=cutoff_hz, y=mc_760, col sep=comma] {figs/data/map_slices.csv};
+\addlegendentry{30-run median}
+\addplot[unwant, line width=1pt] table[x=cutoff_hz, y=ex_300, col sep=comma] {figs/data/map_slices.csv};
+\addlegendentry{gap 300 Hz: formula}
+\addplot[only marks, mark=square, mark size=1.1pt, unwant, each nth point=4] table[x=cutoff_hz, y=mc_300, col sep=comma] {figs/data/map_slices.csv};
+\addlegendentry{30-run median}
+\addplot[filterc, line width=1pt, dashed] table[x=cutoff_hz, y=ex_100, col sep=comma] {figs/data/map_slices.csv};
+\addlegendentry{gap 100 Hz: formula}
+\addplot[only marks, mark=triangle, mark size=1.3pt, filterc, each nth point=4] table[x=cutoff_hz, y=mc_100, col sep=comma] {figs/data/map_slices.csv};
+\addlegendentry{30-run median}
+\draw[black!50, densely dotted] (axis cs:440,0) -- (axis cs:440,0.75) node[pos=0.93, right, font=\tiny]{440 Hz};
+\end{axis}
+\end{tikzpicture}
+\caption{Three rows of the failure map (\file{design_map.csv}, order 4, $\sigma = 0.25$): the closed form (lines) and the 30-run Monte Carlo median (marks). With the tones 760 Hz apart a wide valley reaches 0.10; at 100 Hz apart no cutoff gets below 0.24 (best 0.245 at 520 Hz, task T4).}
+\label{fig:slices}
+\end{figure}
+
+\subsection{What the page shows at the default setting}
+Table~\ref{tab:page} compares the numbers the page prints (read by the browser test) with SciPy; all eight agree to half the last digit shown. Together they state the simulation's answer to the question. The default filter lets 98\% of the wanted tone's amplitude through ($-0.18$ dB) and 0.9\% of the unwanted tone's ($-41.2$ dB). Over 30 noise runs the median error falls from 0.4939 to 0.1006, a factor of 4.9 (13.8 dB), with an interquartile range of 0.0989 to 0.1028 after filtering. That spread is what Project 1's single number (0.0998) hid. The costs are visible too: the one-pass filter delays a 1.5 ms pulse by 0.62 ms, and the two-pass filter avoids the delay only by using samples that have not arrived yet, so it cannot run live (view 7). The failure map shows where no cutoff works: with the tones 100 Hz apart the best expected error is 0.245 at 520 Hz, two and a half times the default (Fig.~\ref{fig:slices}).
+
+\begin{table}[!t]
+\caption{Numbers on the page against SciPy (\file{verification/comparison.json})}
+\label{tab:page}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xrrr}
+\toprule
+\textbf{Quantity (view)} & \textbf{Page} & \textbf{SciPy} & \textbf{Tol.} \\
+\midrule
+applied gain at 440 Hz, dB (5) & $-$0.2 & $-$0.1848 & 0.05 \\
+applied gain at 1,200 Hz, dB (5) & $-$41.2 & $-$41.1757 & 0.05 \\
+pulse delay, ms (7) & 0.62 & 0.6210 & 0.005 \\
+expected error, formula (9) & 0.1004 & 0.10042 & 5e-5 \\
+median error before, 30 runs (8) & 0.494 & 0.49390 & 5e-4 \\
+median error after, 30 runs (8) & 0.1006 & 0.10059 & 5e-5 \\
+largest pole radius, order 4 (6) & 0.82 & 0.8165 & 0.005 \\
+wanted tone above the rest, dB (1) & 3.2 & 3.1707 & 0.05 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Observation mode: what real noise adds}
+\textbf{The mixer (NC5).} In all 36 cases the measured SNR equals the target (largest error $1.8\times10^{-15}$ dB), and the page's mixture equals NumPy's to about $10^{-14}$. Against the published record 118e06 (118 + em at ``6 dB'', seconds 330 to 340), the largest difference is 3,008 $\mu$V, far above one quantization step (5 $\mu$V), so the page says it \emph{approximates} the database, as NC5 requires. The cause is the noise level, not the mixing: 118e06 equals $118 + 1.4831\cdot\mathrm{em}$ plus a constant offset, within 1.96 $\mu$V RMS (largest 6.05 $\mu$V), while (\ref{eq:mix}) gives $g = 0.2029$ for 6 dB. The database's own program therefore defines its noise level differently, adding 17.3 dB more noise than (\ref{eq:mix}) does for the same label (\file{data/nc5.json}).
+
+\textbf{The filter on real noise.} Table~\ref{tab:ecg} applies the page's default observation filter (order 4, 31.5 Hz, zero-phase) to every noise type at 6 dB (\file{tools/ecg_summary.py}, \file{verification/ecg_summary.json}). It does not help: the distance to the reference changes by $-0.1$ to $+3.4$\%. The reason is in the last column: 99.5\% of the baseline wander's power, 99.8\% of the electrode motion's and 92.6\% of the muscle artifact's lie below 31.5 Hz, where the heartbeat itself lives. A low-pass filter removes what lies above its cutoff, and here almost no noise does; what it does remove is the heartbeat's own fast content, mostly the sharp QRS complex. At high SNR that makes the error much larger (+133\% for 118 with baseline wander at 24 dB). Searching cutoffs from 5 to 150 Hz finds no setting that helps much: at 6 dB the best cutoff improves on no filtering by at most 0.2\%, and over all 36 cases by at most 2.8\% (\file{ecg_summary.csv}). This answers objective O5 more sharply than the proposal expected. I predicted that the filter would do little against baseline wander (confirmed) and help partly against muscle artifact (not confirmed for this excerpt). It is the clearest ``when filters cannot'' case on the page: the noise overlaps the signal in frequency, which is exactly the failure that view 9 shows for two tones (Fig.~\ref{fig:obs}).
+
+\begin{table}[!t]
+\caption{Default observation filter on real noise at 6 dB: distance to the reference record (mV), scored seconds 331--339}
+\label{tab:ecg}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{llrrrc}
+\toprule
+\textbf{Record} & \textbf{Noise} & \textbf{Before} & \textbf{After} & \textbf{Change} & \textbf{Noise power $<$ 31.5 Hz} \\
+\midrule
+118 & bw (baseline wander) & 0.134 & 0.139 & +3\% & \multirow{2}{*}{99.5\%} \\
+119 & bw & 0.245 & 0.246 & +1\% & \\
+118 & em (electrode motion) & 0.175 & 0.178 & +2\% & \multirow{2}{*}{99.8\%} \\
+119 & em & 0.319 & 0.320 & +0\% & \\
+118 & ma (muscle artifact) & 0.173 & 0.175 & +1\% & \multirow{2}{*}{92.6\%} \\
+119 & ma & 0.315 & 0.315 & $-$0\% & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{0.322\textwidth}\centering\includegraphics[width=\linewidth]{figs/shots/obs_chart_view1.png}\\{\footnotesize (1) record 118 + em at 6 dB, 10 s excerpt}\end{minipage}\hfill
+\begin{minipage}[t]{0.322\textwidth}\centering\includegraphics[width=\linewidth]{figs/shots/obs_chart_view3.png}\\{\footnotesize (3) spectrum with the Welch band (hatched)}\end{minipage}\hfill
+\begin{minipage}[t]{0.322\textwidth}\centering\includegraphics[width=\linewidth]{figs/shots/obs_chart_view8.png}\\{\footnotesize (8) filtered (green) vs reference (blue dashed)}\end{minipage}
+\caption{Observation mode on real ECG (MIT-BIH 118 with NSTDB electrode motion at 6 dB, the same filter as in simulation: 31.5 Hz at 360 Hz). The noise and the heartbeat share the same low frequencies, so the filtered trace stays as far from the reference as the recording was (0.175 before, 0.178 mV after), and view 8's headline says ``Here filtering barely changes the error.''}
+\label{fig:obs}
+\end{figure*}
+
+\subsection{Reliability, speed and access}
+Table~\ref{tab:browser} groups the 97 browser checks (\file{tests/results.json}, Chromium through Playwright, real mouse and keyboard input). The coordination rows test every line of Table~\ref{tab:coord}. Timing was measured in a headless browser in the build workspace; on a classroom laptop it will differ, and I will rerun S1 on the presentation machine.
+
+\begin{table}[!t]
+\caption{Browser checks (\file{tests/results.json}): 97 of 97 pass}
+\label{tab:browser}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\columnwidth}{l>{\raggedright\arraybackslash}Xr}
+\toprule
+\textbf{Group} & \textbf{What is checked} & \textbf{n} \\
+\midrule
+C & each coordination row: listed views re-render, others byte-identical; play, pause, step, pole glide & 34 \\
+R & Reset restores \file{defaults.json}, all views and all controls & 3 \\
+BC, I & empty and too-narrow brushes, cutoff and order limits, $\sigma = 0$; text, negative, empty, overflowing and decimal-comma input rejected with a message & 25 \\
+T, K & tasks T1--T5 completed by keyboard; Tab reaches every control, plot and pole & 11 \\
+A & role colours $\ge$ 4.5:1; 304 HTML text elements and 86 figure labels meet contrast & 3 \\
+M & reduced motion: starts paused, nothing moves, no glide, Step fallbacks & 6 \\
+L & 390 px: no sideways scroll, targets $\ge$ 24 px, figure text $\ge$ 10 px & 4 \\
+O, H, E & no request after load (file and http); CSV export; reversible toggles & 5 \\
+S & speed (below) & 4 \\
+W, V & worker starts; page values read & 2 \\
+\midrule
+\multicolumn{3}{>{\raggedright\arraybackslash}p{\dimexpr\columnwidth-2\tabcolsep\relax}}{\textbf{Speed} (target 100 ms). S1, cutoff drag with the ensemble on: visible views p95 64 ms (median 45 ms, $n$ = 113), all dependent views including off-screen p95 127 ms. S1b, worker metrics and view 8: p95 39 ms ($n$ = 54). S2, new noise level: on-screen views 44--67 ms. S3, first draw of all nine views: 304 ms.}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Fresh clone.} \file{tests/fresh_clone.py} cloned the public repository into an empty folder, served it with a static server, opened it in a clean browser profile (nine views, worker running, no errors, observation mode working), reran the preparation script inside the clone from the raw records in 19 s, and found every data file identical to the committed one (provenance apart from its time and commit columns). The \file{pip install} and \file{--download} steps need internet and were not run in the build workspace \fillin{run them on your own machine and record the result}.
+
+\section{Evaluation with Participants}\label{sec:eval}
+\textbf{Protocol (as proposed).} At least five people who did not help build the page, at least two without a signal-processing course, each work alone for about ten minutes on tasks T1 to T5, then fill in Project 1's five-question form and rate each view's clarity from 1 to 5. A first-glance check shows one view for ten seconds (\file{index.html\#glance-1}, \file{\#glance-5}, \file{\#glance-9}) and asks what it was telling them; the F5 criterion is that at least 4 of 5 people state the takeaway of views 1, 5 and 9 in their own words without prompting. I count successes; at this sample size I make no statistical claims. A task missed by two or more people triggers a revision of the views it uses, logged with before and after screenshots (\file{docs/evaluation/}).
+
+\textbf{Status at the time of writing.} No participant has used the page yet. The browser test shows that each task can be completed with the keyboard and that the page displays each answer (T1 to T5 in Table~\ref{tab:browser}); that is a check of the page, not of learning. Tables~\ref{tab:tasks} and \ref{tab:feedback} are to be filled in from the sessions.
+
+\begin{table}[!t]
+\caption{Audience tasks and results \fillin{to fill in}}
+\label{tab:tasks}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\columnwidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.65cm}c}
+\toprule
+\textbf{Task} & \textbf{Question (answer key from the page)} & \textbf{Views} & \textbf{Correct} \\
+\midrule
+T1 & Expected error with the unwanted tone at 1,200 Hz and at 540 Hz, cutoff 700 Hz (0.1004; 0.3935) & 9, 5 & \fillin{x/n} \\
+T2 & Gain of the default filter at 1,200 Hz (about $-41$ dB) & 5 & \fillin{x/n} \\
+T3 & Which filter can a live monitor use, and why (one pass; two passes need future samples) & 7 & \fillin{x/n} \\
+T4 & With the tones 100 Hz apart, is there a cutoff with error below 0.15? (no; best about 0.25 near 520 Hz) & 9 & \fillin{x/n} \\
+T5 & In observation mode, what does the error measure? (distance to the reference record, not the true heartbeat) & 8, 1 & \fillin{x/n} \\
+\midrule
+\multicolumn{4}{l}{Clarity, median of 1--5 per view (1 to 9): \fillin{\ldots}}\\
+\multicolumn{4}{l}{First glance, takeaway stated for views 1, 5, 9: \fillin{x/n, x/n, x/n}}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table*}[!t]
+\caption{Peer feedback and what changed \fillin{F1--F4 and F6: paste the real comments; confirm F5}}
+\label{tab:feedback}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{ll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Type} & \textbf{Comment (anonymous)} & \textbf{Decision} & \textbf{Change and evidence} \\
+\midrule
+F1--F4 & & \fillin{paste comments} & \fillin{adopt / adapt / decline, and why} & \fillin{change, criterion, result} \\
+F5 & Suggestion & Make the images a lot more interpretable for most people to understand (my summary; \fillin{exact wording}) & Adopt, as proposed: the six plain-language rules in every view. Extended after a later request for less textbook-like visuals: a computed picture beside each specified chart & rules applied in all nine views; pictures in Figs.~\ref{fig:step1}--\ref{fig:step3}. Success: at least 4 of 5 people state the takeaway of views 1, 5 and 9 at first glance: \fillin{result} \\
+F6 & & \fillin{paste comment} & \fillin{\ldots} & \fillin{\ldots} \\
+\midrule
+\multicolumn{5}{l}{Revision log after the sessions (before and after screenshots in \file{docs/evaluation/}): \fillin{one line per change}}\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Differences from the Proposal}\label{sec:dev}
+The build follows the proposal's storyboard, text, colours, coordination table, checks and tolerances. Table~\ref{tab:dev} lists every deliberate difference and its reason, and Table~\ref{tab:gates} the status of the milestone gates.
+
+\begin{table*}[!t]
+\caption{Where the build differs from the proposal}
+\label{tab:dev}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Item} & \textbf{Proposal} & \textbf{Build, and why} \\
+\midrule
+Plotly version & reused from Project 1, one pinned version, vendored & Plotly.js 3.1.2, vendored and pinned; the Project 1 package was not available in the build workspace, so whether the version matches Project 1 is unknown \fillin{check Project 1's version} \\
+Coordination table & mode switch re-renders 1--5, 8, 9 & also view 7: its time axis is in ms and one sample lasts 22 times longer at 360 Hz, so its picture must change; view 6 does not change, as specified, because the filter keeps its share of the sampling rate \\
+Text vs storyboard & Section 4.5 text and Fig.~1 differ in places & both kept where possible: view 5 shows the share in \% (Fig.~1) with dB alongside and a dB switch (text); view 4 uses cividis (text), so ``brighter = louder''; view 8's recorded trace is navy (colour rule); view 6's ghost shows order 8, then the previous setting after a change \\
+Pilot numbers & from NumPy's generator; ``the final app will recompute them'' & recomputed with Project 1's generator: median after 0.1006, IQR 0.0989--0.1028 (pilot 0.1004, 0.0997--0.1020); view 8's storyboard ``0.100 to 0.102'' reads 0.099 to 0.103; the formula value 0.1004 is unchanged \\
+How the ECG records arrived & \file{prepare_data.py --download} with \file{wfdb} & the build workspace could not reach physionet.org; the stored samples were read from PhysioNet's LightWAVE server and checked by sum and hash, then converted to WFDB files; \file{--download} remains the normal path \\
+Tools in the workspace & pinned Python packages & no package index was reachable, so DuckDB 1.5.6 (command-line program built from source) and \file{wfdb} 5.8.0 (from source) were used; \file{requirements.txt} pins the packages \\
+Additions & -- & the illustrated picture in each view (F5); the \file{\#glance-N} first-glance mode \\
+``How to read this'' & figure wording & same wording without the sentences that compare with Project 1 \\
+Filter families & Chebyshev and elliptic optional & listed in the menu as not in this release; Butterworth only, as the priority tiers allow \\
+Hosting & static host (for example GitHub Pages) and tagged release at G3 & public repository done; hosted on Vercel as a static site (\file{vercel.json} selects no framework and no build step, like Project 1's Vercel page); the \file{v1.0.0} tag is made on GitHub \fillin{confirm both are live} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table}[!t]
+\caption{Milestone gates}
+\label{tab:gates}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\columnwidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.1cm}}
+\toprule
+\textbf{Gate} & \textbf{Passes when} & \textbf{Status} \\
+\midrule
+G1 & NC1--NC4 pass; views 1--3 linked; ECG bundle builds & passed Nov 30 \\
+G2 & nine views linked, every coordination row passes; four animations pause and reset & passed Nov 30 \\
+G3 & feedback rounds done; reliability checklist run; fresh clone works; hosted link opens in a clean browser & checklist and fresh clone done; feedback \fillin{date}; hosted link \fillin{date} \\
+G4 & two timed rehearsals; backup recording plays offline & \fillin{date} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations and Lessons}\label{sec:limits}
+\textbf{Limits of the model.} The simulation uses stationary tones (except the drift in view 4) and white Gaussian noise. The expected-error formula assumes steady state inside the scored window. The ECG reference is itself a recording, so errors are distances to it, not to a true heartbeat, and nothing on the page is a clinical quality measure. Only one 10~s excerpt per record is used, so the noise-power shares in Table~\ref{tab:ecg} describe that excerpt. Only low-pass Butterworth filters are offered, so the page can show that a low-pass filter fails on baseline wander but not that a high-pass filter would help.
+
+\textbf{Limits of the evidence.} The checks show that the page computes what it claims and that each task can be done; they do not show that anyone learns from it. Speed was measured headless on one machine. Only Chromium was tested; Firefox and Safari were not tried \fillin{try both before the presentation}.
+
+\textbf{Lessons.} Writing the coordination table first and testing it literally paid off twice: it caught a real ambiguity (view 7 on mode switch) and kept off-screen work from slowing the drag. Checking the formula over the whole map, not only the pilot cases, turned a pass/fail result into a picture of where it is least accurate. The ECG result was the most useful surprise: the real data refuted half of my prediction, and the page now shows a failure that no tone setting could.
+
+\section{Conclusion}\label{sec:concl}
+Project 2 turns a six-plot demo into nine linked views that let a reader see what a recording is made of, how a low-pass filter acts on it, what that costs, and where it fails, on a simulated tone and on a real heartbeat. In simulation the default filter cuts the error 4.9 times, at the price of attenuation, residual noise and, for a live filter, 0.62 ms of delay; when the tones are 100 Hz apart no cutoff works. On real ECG the noise lies under the heartbeat in frequency, and the same filter barely changes the error, which is the clearest answer to ``when filters cannot''. Every displayed number is recomputed independently and passes. What remains is to find out whether people learn this from the page \fillin{replace with the evaluation result}.
+
+\section{Reproducibility, Deployment and AI Assistance}\label{sec:repro}
+\textbf{Repository and live page.} Source, data bundle, checks and this report: \repo, release tag \file{v1.0.0}. Live page: \site. The page is static and makes no network request after loading, so it can also be opened from a local copy, which is the fallback for the presentation.
+\begin{lstlisting}
+git clone https://github.com/jmglitxh27/kumar_project_visualization_final.git
+cd kumar_project_visualization_final
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r data-prep/requirements.txt
+python data-prep/prepare_data.py --download     # optional: the bundle is committed
+python -m http.server 8000                      # open http://localhost:8000/
+python3 verification/verify.py; python3 tests/browser_tests.py
+python3 tools/compare_results.py; python3 tools/ecg_summary.py
+\end{lstlisting}
+
+\textbf{Reused assets.} Project 1's model, generator and DSP core \cite{r22}; Plotly.js (MIT licence) \cite{r19}; the cividis and YlOrRd colour maps from Matplotlib \cite{r23}; ECG data from PhysioNet under ODC-By 1.0 \cite{r8,r9,r10}, credited in the page footer and \file{data/ATTRIBUTION.md}.
+
+\textbf{AI assistance.} I used Claude (Anthropic) through the Claude app. It wrote the JavaScript and Python code, the data preparation and the verification scripts, ran the checks, captured the screenshots, drew the TikZ diagrams and drafted this report from the results files. The rules from the proposal applied: numerical code is trusted only after it matches NumPy and SciPy within a stated tolerance; every number in this report comes from a named results file; and the README is generated from those files. What the checks do not cover is listed as such (participants, browsers other than Chromium, the internet steps of the fresh clone). \fillin{My review: confirm that you read every section, checked the numbers against the results files, and changed what you disagree with.}
+
+\begin{thebibliography}{99}
+\bibitem{r1} A.~V. Oppenheim and R.~W. Schafer, \emph{Discrete-Time Signal Processing}, 3rd~ed. Pearson, 2010.
+\bibitem{r2} S.~Butterworth, ``On the theory of filter amplifiers,'' \emph{Wireless Engineer}, vol.~7, pp. 536--541, 1930.
+\bibitem{r3} P.~D. Welch, ``The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms,'' \emph{IEEE Trans. Audio Electroacoust.}, vol.~15, no.~2, pp. 70--73, 1967.
+\bibitem{r4} F.~J. Harris, ``On the use of windows for harmonic analysis with the discrete Fourier transform,'' \emph{Proc. IEEE}, vol.~66, no.~1, pp. 51--83, 1978.
+\bibitem{r5} C.~R. Harris \emph{et al.}, ``Array programming with NumPy,'' \emph{Nature}, vol.~585, pp. 357--362, 2020, doi: 10.1038/s41586-020-2649-2.
+\bibitem{r6} P.~Virtanen \emph{et al.}, ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,'' \emph{Nature Methods}, vol.~17, pp. 261--272, 2020, doi: 10.1038/s41592-019-0686-2.
+\bibitem{r7} G.~B. Moody, W.~E. Muldrow, and R.~G. Mark, ``A noise stress test for arrhythmia detectors,'' \emph{Computers in Cardiology}, vol.~11, pp. 381--384, 1984.
+\bibitem{r8} G.~Moody and R.~Mark, ``MIT-BIH Noise Stress Test Database (version 1.0.0),'' PhysioNet, 1999, doi: 10.13026/C2HS3T. Open Data Commons Attribution License v1.0. [Online]. Available: \url{https://physionet.org/content/nstdb/1.0.0/}
+\bibitem{r9} G.~Moody and R.~Mark, ``MIT-BIH Arrhythmia Database (version 1.0.0),'' PhysioNet, 2005, doi: 10.13026/C2F305. Open Data Commons Attribution License v1.0. [Online]. Available: \url{https://physionet.org/content/mitdb/1.0.0/}
+\bibitem{r10} A.~L. Goldberger \emph{et al.}, ``PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals,'' \emph{Circulation}, vol.~101, no.~23, pp. e215--e220, 2000, doi: 10.1161/01.CIR.101.23.e215.
+\bibitem{r11} B.~Victor, ``Explorable explanations,'' 2011. [Online]. Available: \url{https://worrydream.com/ExplorableExplanations/}
+\bibitem{r14} S.~Saharan, M.~Oliver, K.~Gordon, G.~McGill, and J.~Jenkinson, ``Representational fidelity in didactic visualization: Toward a multidimensional design space,'' IEEE VIS 2026; arXiv:2609.08037. [Online]. Available: \url{https://ieeevis.org/year/2026/program/content/c4a1f3d7-0777-4fca-bc1f-2d66adc8cdf6/}
+\bibitem{r15} R.~Fygenson, L.~Padilla, and L.~Matzen, ``Mixed uncertainty in one view: Co-visualizing statistical variability and qualitative confidence,'' IEEE VIS 2026; arXiv:2608.05487. [Online]. Available: \url{https://ieeevis.org/year/2026/program/session/v-full-full12/}
+\bibitem{r16} C.~Hull and J.~Walny, ``High fidelity visualization: Parameter mapping as an analytical tool for assessing structural correspondence,'' IEEE VIS 2026, short paper. [Online]. Available: \url{https://ieeevis.org/year/2026/program/content/dc3ef459-514b-4b2f-a435-3cc92ac1acee/}
+\bibitem{r17} World Wide Web Consortium, ``Web Content Accessibility Guidelines (WCAG) 2.2,'' W3C Recommendation. [Online]. Available: \url{https://www.w3.org/TR/WCAG22/}
+\bibitem{r19} Plotly, ``plotly.js'' (MIT license). [Online]. Available: \url{https://github.com/plotly/plotly.js}
+\bibitem{r20} C.~Xie, L.~McCullum, A.~Johnson, T.~Pollard, B.~Gow, and B.~Moody, ``Waveform Database Software Package (WFDB) for Python,'' PhysioNet. [Online]. Available: \url{https://physionet.org/content/wfdb-python/}
+\bibitem{r21} DuckDB documentation, ``Aggregate functions.'' [Online]. Available: \url{https://duckdb.org/docs/current/sql/functions/aggregates}
+\bibitem{r22} A.~Chavez-Mayoral, ``From Noise to Signal: An interactive story of digital filtering,'' Project~1, midterm submission dated Oct. 26, 2026. [Online]. Available: \url{https://from-noise-to-signal.vercel.app/}
+\bibitem{r23} J.~D. Hunter, ``Matplotlib: A 2D graphics environment,'' \emph{Comput. Sci. Eng.}, vol.~9, no.~3, pp. 90--95, 2007, doi: 10.1109/MCSE.2007.55.
+\end{thebibliography}
+
+\end{document}

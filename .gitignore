@@ -6,3 +6,9 @@ data/ensemble_runs.csv
 verification/js-out.json
 __pycache__/
 .venv/
+
+# LaTeX build output of the report (compile on Overleaf)
+report/*.aux
+report/*.log
+report/*.out
+report/main.pdf
