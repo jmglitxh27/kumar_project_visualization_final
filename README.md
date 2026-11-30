@@ -231,6 +231,7 @@ The browser test reads these numbers off the page; `verify.py` recomputes them w
 - Tested in Chromium only (headless); Firefox and Safari were not tried.
 - The `pip install` and `--download` steps of the fresh-clone path need internet and were not run here (see "Fresh clone").
 - GitHub Pages is not switched on yet: in the repository, Settings, Pages, "Deploy from a branch", branch `main`, folder `/ (root)`, Save. The repository already has `.nojekyll`, so the files are served as they are.
+- The release tag `v1.0.0` is not on GitHub yet (this workspace may push branches but not tags): Releases, "Draft a new release", choose a tag, type `v1.0.0`, target `main`, Publish.
 
 ## Files
 
