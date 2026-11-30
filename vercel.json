@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "rm -rf public && mkdir public && cp -R index.html css js vendor data public/",
+  "buildCommand": "R=.; for i in 1 2 3; do [ -f \"$R/index.html\" ] && break; R=\"$R/..\"; done; rm -rf public && mkdir public && cp -R \"$R/index.html\" \"$R/css\" \"$R/js\" \"$R/vendor\" \"$R/data\" public/",
   "outputDirectory": "public"
 }
