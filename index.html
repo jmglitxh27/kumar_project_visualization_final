@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Noise to Signal: why filters work and when they cannot</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#views">Skip to the nine views</a>
+<header class="site">
+  <h1>Nine views, one story: can we get the wanted tone back out of the noise?</h1>
+  <p class="sub">From Noise to Signal: why filters work, and when they cannot. For readers with a computing or maths background and no signal-processing course.</p>
+  <p><b>The question.</b> When can a digital filter pull a signal out of noise, and what does that cost? Change one control and every view that depends on it changes with it.</p>
+  <ul class="legend" aria-label="Colours used in every view">
+    <li><span class="sw" style="background:#1d5fbf"></span>wanted tone 440 Hz</li>
+    <li><span class="sw" style="background:#b85000"></span>unwanted tone 1,200 Hz</li>
+    <li><span class="sw" style="background:#6b7280"></span>random noise</li>
+    <li><span class="sw" style="background:#14213d"></span>recorded (all three added)</li>
+    <li><span class="sw" style="background:#177a42"></span>after filtering</li>
+    <li><span class="sw" style="background:#a8157a"></span>the filter</li>
+  </ul>
+  <details class="datapanelwrap"><summary>Data panel: where the numbers come from</summary><ul id="datapanel"></ul></details>
+</header>
+
+<section class="controls" aria-labelledby="ctl-h">
+  <h2 id="ctl-h" class="sr-only">Controls</h2>
+  <div id="globalbar" class="bar">
+    <button type="button" id="btn-play" aria-pressed="false">Play</button>
+    <button type="button" id="btn-step">Step</button>
+    <button type="button" id="btn-reset">Reset</button>
+    <span class="hint">Space plays or pauses, arrow keys step, R resets. Animations start paused and never move on their own.</span>
+  </div>
+  <div id="params" class="params"></div>
+  <p id="msg" class="msg" role="alert"></p>
+</section>
+
+<main id="views">
+  <section class="tier" aria-labelledby="t1"><h2 id="t1">Step 1 · What you start with <span class="tiername">(context)</span></h2><div class="grid" id="tier-context"></div></section>
+  <section class="tier" aria-labelledby="t2"><h2 id="t2">Step 2 · How the filter works <span class="tiername">(mechanism and exploration)</span></h2><div class="grid" id="tier-mechanism"></div></section>
+  <section class="tier" aria-labelledby="t3"><h2 id="t3">Step 3 · What it costs, and when it fails <span class="tiername">(evidence and limits)</span></h2><div class="grid" id="tier-evidence"></div></section>
+</main>
+
+<footer class="site">
+  <h2>Data, model and limits</h2>
+  <p><b>Simulation.</b> x[n] = s[n] + i[n] + noise[n], sampled at 8,000 Hz for 1.024 s (8,192 samples). s is a 440 Hz sine of amplitude 1, i an unwanted sine of amplitude 0.6 (1,200 Hz by default), and the noise white Gaussian with spread 0.25. The default trace uses seed 2026 (Project 1); the ensemble uses 30 seeds, 3000 to 3029, and numbers are given as the median and the middle half (25th to 75th percentile); drawn spectral bands use the 10th to 90th percentile. The filter is a Butterworth low-pass in second-order sections, applied forward and backward so the delay is zero and the gain is squared. The first and last 512 samples are not scored and are drawn hatched.</p>
+  <p><b>Observation (real heartbeat).</b> A 10 s excerpt (seconds 330 to 340) of MIT-BIH Arrhythmia Database records 118 and 119, mixed with baseline wander (bw), electrode motion (em) or muscle (ma) noise from the MIT-BIH Noise Stress Test Database at 24, 18, 12, 6, 0 or -6 dB: x = c + g (v - mean v), g = sqrt(Pc / (Pv 10^(SNR/10))). The "clean" trace is the recorded reference, not the patient's true signal, so error numbers mean "distance to the reference". The first and last second are not scored. Data: Moody and Mark, PhysioNet (doi 10.13026/C2F305 and 10.13026/C2HS3T), Open Data Commons Attribution License v1.0.</p>
+  <p><b>Limits.</b> Steady tones and white noise say little about bursty or coloured noise; observation mode is the check against that. The drifting tone in view 4 is illustrative. Only Butterworth filters are offered. A low-pass filter at ECG cutoffs also smooths the QRS complex, so the error against the reference is not a clinical quality measure. The zero-phase filter needs future samples, so it cannot run live. Nothing here is medical advice.</p>
+  <p><b>Credits.</b> Plotly.js 3.1.2 (MIT licence, vendored in vendor/); colour maps cividis and YlOrRd from Matplotlib. Built by Alejandro Chavez-Mayoral for Dynamic Scientific Storytelling, Project 2, extending Project 1. An AI assistant (Claude, by Anthropic) helped write and review the code and text; its numerical work is checked against NumPy and SciPy (README, verification/).</p>
+</footer>
+<div id="status" class="sr-only" role="status" aria-live="polite"></div>
+
+<script src="vendor/plotly-3.1.2.min.js"></script>
+<script src="js/colormaps.js"></script>
+<script src="js/dsp.js"></script>
+<script src="js/worker.js"></script>
+<script src="js/store.js"></script>
+<script src="js/plot.js"></script>
+<script src="js/data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/views_a.js"></script>
+<script src="js/views_b.js"></script>
+<script src="js/views_c.js"></script>
+<script src="js/pictures.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

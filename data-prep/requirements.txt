@@ -1,0 +1,6 @@
+# Pinned versions for data-prep/prepare_data.py and verification/verify.py (Python 3.13).
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+wfdb==5.8.0
+duckdb==1.5.6

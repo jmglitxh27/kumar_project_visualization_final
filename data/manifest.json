@@ -1,0 +1,11 @@
+{
+ "files": [
+  "design_map.csv",
+  "ecg_excerpts.csv",
+  "filter_response.csv",
+  "nc5.json",
+  "provenance.csv",
+  "trace_observation.csv",
+  "trace_simulation.csv"
+ ]
+}

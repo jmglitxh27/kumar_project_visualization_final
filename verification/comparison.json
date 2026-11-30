@@ -1,0 +1,90 @@
+{
+ "summary": {
+  "total": 8,
+  "passed": 8,
+  "verification_checks": {
+   "total": 64,
+   "passed": 64,
+   "failed": []
+  },
+  "browser_checks": {
+   "total": 97,
+   "passed": 97,
+   "failed": []
+  }
+ },
+ "rows": [
+  {
+   "key": "gain_db_440",
+   "what": "applied gain at 440 Hz, dB (view 5)",
+   "page": -0.2,
+   "reference": -0.18482173212463576,
+   "tolerance": 0.050000000001,
+   "difference": 0.015178267875364249,
+   "passed": true
+  },
+  {
+   "key": "gain_db_1200",
+   "what": "applied gain at 1,200 Hz, dB (view 5)",
+   "page": -41.2,
+   "reference": -41.1756928328612,
+   "tolerance": 0.050000000001,
+   "difference": 0.024307167138800878,
+   "passed": true
+  },
+  {
+   "key": "pulse_delay_ms",
+   "what": "pulse delay, ms (view 7)",
+   "page": 0.62,
+   "reference": 0.6209975079104968,
+   "tolerance": 0.0050000000010000005,
+   "difference": 0.0009975079104967977,
+   "passed": true
+  },
+  {
+   "key": "expected_rmse_default",
+   "what": "expected error at the default, formula (view 9)",
+   "page": 0.1004,
+   "reference": 0.1004234015,
+   "tolerance": 5.0000001000000005e-05,
+   "difference": 2.340149999999208e-05,
+   "passed": true
+  },
+  {
+   "key": "rmse_before_median",
+   "what": "median average error before filtering, 30 runs (view 8)",
+   "page": 0.494,
+   "reference": 0.49390327818104135,
+   "tolerance": 0.000500000001,
+   "difference": 9.672181895864496e-05,
+   "passed": true
+  },
+  {
+   "key": "rmse_after_median",
+   "what": "median average error after filtering, 30 runs (view 8)",
+   "page": 0.1006,
+   "reference": 0.10058677080782044,
+   "tolerance": 5.0000001000000005e-05,
+   "difference": 1.322919217955354e-05,
+   "passed": true
+  },
+  {
+   "key": "pole_radius_max",
+   "what": "largest pole radius, order 4 (view 6)",
+   "page": 0.82,
+   "reference": 0.8165377940880325,
+   "tolerance": 0.0050000000010000005,
+   "difference": 0.003462205911967442,
+   "passed": true
+  },
+  {
+   "key": "snr_in_db_default",
+   "what": "wanted tone above the rest, dB (view 1)",
+   "page": 3.2,
+   "reference": 3.170656075283368,
+   "tolerance": 0.050000000001,
+   "difference": 0.029343924716632053,
+   "passed": true
+  }
+ ]
+}

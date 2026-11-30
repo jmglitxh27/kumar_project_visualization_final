@@ -1,0 +1,797 @@
+{
+ "generated": "2026-11-30T05:44:58",
+ "browser": "Chromium (Playwright, headless)",
+ "summary": {
+  "total": 97,
+  "passed": 97,
+  "failed": []
+ },
+ "checks": [
+  {
+   "id": "W0",
+   "what": "the ensemble and Monte Carlo runs start in a Web Worker (from a Blob, so it works from disk too)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "Web Worker"
+  },
+  {
+   "id": "C1",
+   "what": "COORD brush a time window (view 1) -> 2, 4, 8 (view 1 redraws its own brush)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [1, 2, 4, 8], expected [1, 2, 4, 8]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C1b",
+   "what": "the brushed window is stored and is at least 16 samples",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "W=[3277, 4506]"
+  },
+  {
+   "id": "C2",
+   "what": "COORD move the cursor in view 2 -> 2, 4, 8",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [2, 4, 8], expected [2, 4, 8]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C2b",
+   "what": "COORD move the cursor in view 8 -> 2, 4, 8",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [2, 4, 8], expected [2, 4, 8]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C3",
+   "what": "COORD brush a frequency band (view 3) -> 3, 4, 5",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [3, 4, 5], expected [3, 4, 5]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C3b",
+   "what": "the brushed band is stored (about 300 to 900 Hz)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "B=[300, 900]"
+  },
+  {
+   "id": "C4",
+   "what": "COORD type a new cutoff -> 5, 6, 7, 8, 9 (9: the marker)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [5, 6, 7, 8, 9], expected [5, 6, 7, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C4b",
+   "what": "COORD drag the cutoff line in view 5 -> 5, 6, 7, 8, 9",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [5, 6, 7, 8, 9], expected [5, 6, 7, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C4c",
+   "what": "dragging the cutoff line moved the cutoff to about 1,500 Hz",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "fc=1500"
+  },
+  {
+   "id": "C4d",
+   "what": "COORD change the order -> 5, 6, 7, 8, 9",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [5, 6, 7, 8, 9], expected [5, 6, 7, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C4e",
+   "what": "COORD move the cutoff slider with the keyboard -> 5, 6, 7, 8, 9",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [5, 6, 7, 8, 9], expected [5, 6, 7, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C5",
+   "what": "COORD type a new noise level -> 1, 2, 3, 4, 5, 8, 9",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [1, 2, 3, 4, 5, 8, 9], expected [1, 2, 3, 4, 5, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C5b",
+   "what": "COORD type a new unwanted-tone gap -> 1, 2, 3, 4, 5, 8, 9",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [1, 2, 3, 4, 5, 8, 9], expected [1, 2, 3, 4, 5, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C5c",
+   "what": "COORD move the noise-level slider in view 1 -> 1, 2, 3, 4, 5, 8, 9",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [1, 2, 3, 4, 5, 8, 9], expected [1, 2, 3, 4, 5, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C5d",
+   "what": "COORD switch to the real heartbeat (data mode) -> 1, 2, 3, 4, 5, 8, 9 and view 7; view 6 does not change",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [1, 2, 3, 4, 5, 7, 8, 9], expected [1, 2, 3, 4, 5, 7, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C5e",
+   "what": "the same filter in observation mode: the cutoff keeps its share of the sampling rate (700/8000 = 31.5/360)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "fc=31.5 wc=0.0875"
+  },
+  {
+   "id": "C5f",
+   "what": "COORD change the SNR in observation mode -> 1, 2, 3, 4, 5, 8, 9 (view 9 re-renders but keeps the tone-model map)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [1, 2, 3, 4, 5, 8, 9], expected [1, 2, 3, 4, 5, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C5g",
+   "what": "COORD change the noise record (em -> ma) in observation mode -> 1, 2, 3, 4, 5, 8, 9 (view 9 keeps the tone-model map)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [1, 2, 3, 4, 5, 8, 9], expected [1, 2, 3, 4, 5, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C6",
+   "what": "COORD click a map cell (view 9) -> cutoff and gap change everywhere: all nine views",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [1, 2, 3, 4, 5, 6, 7, 8, 9], expected [1, 2, 3, 4, 5, 6, 7, 8, 9]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C6b",
+   "what": "the clicked cell sets the cutoff near 1,000 Hz and the unwanted tone near 740 Hz",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "fc=1000 fI=740"
+  },
+  {
+   "id": "C6c",
+   "what": "the clicked cell gets its own 30-run Monte Carlo check in the side panel, next to the preparation script's value",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "Selected cell | cutoff 1,000 Hz, gap 300 Hz (unwanted tone 740 Hz) | Expected error (formula, order 4) | 0.4126 | Monte Carlo, 30 noise runs (Web Worker) | median 0.4120, middle half 0.4104 to 0.4141;"
+  },
+  {
+   "id": "C7",
+   "what": "COORD window length (view 4) -> view 4 only",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [4], expected [4]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C7b",
+   "what": "COORD drifting tone on/off (view 4) -> view 4 only",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [4], expected [4]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C7c",
+   "what": "COORD gain scale % / dB (view 5) -> view 5 only",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [5], expected [5]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C7d",
+   "what": "COORD pulse width (view 7) -> view 7 only",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [7], expected [7]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C7e",
+   "what": "COORD causal / zero-phase toggle (view 7) -> view 7 only",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [7], expected [7]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C7f",
+   "what": "COORD hide a layer (view 8) -> view 8 only",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [8], expected [8]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C7g",
+   "what": "COORD before/after compare (view 8) -> view 8 only",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [8], expected [8]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C7h",
+   "what": "COORD hover a pole (view 6) -> its angle is marked on view 5's pitch axis (view 6 shows the reading)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [5], expected [5]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C7i",
+   "what": "COORD Reduce motion -> the animated views 2, 5, 6, 7 re-render",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "rendered [2, 5, 6, 7], expected [2, 5, 6, 7]; changed although not listed []; listed but unchanged []"
+  },
+  {
+   "id": "C8",
+   "what": "Play animates views 2, 5 and 7 only (waves scroll, sieve, pulse), as local loops that are not store renders",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "moved [2, 5, 7]; store renders unchanged True"
+  },
+  {
+   "id": "C8b",
+   "what": "Pause stops every animation",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "C8c",
+   "what": "Step advances views 2, 5 and 7 by one frame and nothing else",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "[2, 5, 7]"
+  },
+  {
+   "id": "C8d",
+   "what": "pole glide: a change of order tweens the poles over several frames (motion on)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "31 redraws"
+  },
+  {
+   "id": "R1",
+   "what": "Reset returns the whole shared state to defaults.json (simulation mode, seed 2026, paused)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "differences {}"
+  },
+  {
+   "id": "R1b",
+   "what": "Reset re-renders all nine views",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "R1c",
+   "what": "Reset also restores every control on the page",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "{'fc': '700', 'order': '4', 'sigma': '0.25', 'gap': '760', 'win': '2', 'drift': True, 'scale': 'share', 'pmode': 'both', 'pw': '12'}"
+  },
+  {
+   "id": "BC5a",
+   "what": "view 1: dragging a handle until the window would be under 16 samples is refused; the last valid window stays, no view ever receives a shorter one, and a message appears",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "W=[687, 712] msg='A window needs at least 16 samples (2.0 ms). The previous window is kept.'"
+  },
+  {
+   "id": "BC5b",
+   "what": "view 1: a zero-width brush (a click) keeps the previous window and says \"no samples in selection\"",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "No samples in selection: a click selects nothing. Drag across the strip; a window needs at least 16 samples. The previous window is kept."
+  },
+  {
+   "id": "BC5c",
+   "what": "view 1 by keyboard: the window shrinks to no fewer than 16 samples, then a message appears",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "W=[687, 703]"
+  },
+  {
+   "id": "BC5d",
+   "what": "view 3: a zero-width brush keeps the previous band and says \"no samples in selection\"",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "No samples in selection: a band needs at least 2 spectrum bins. Drag across the plot. The previous band is kept."
+  },
+  {
+   "id": "BC5e",
+   "what": "a band with no spectrum bin inside reads \"no samples in selection (n/a)\" in view 3 and nothing breaks (set through the store: one pixel is 7 Hz, a bin 1 Hz)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "anted tone; every -20 dB is ten times smaller. Chosen band: no samples in selection (n/a)."
+  },
+  {
+   "id": "BC1a",
+   "what": "cutoff just below Nyquist (3,960 Hz = 0.99 x 4,000) is accepted: poles inside the unit circle and no NaN or Infinity on the page",
+   "tolerance": 1,
+   "measured": 0.988051006962414,
+   "passed": true,
+   "note": "max radius 0.988051"
+  },
+  {
+   "id": "BC1b",
+   "what": "a cutoff at Nyquist is refused with a message that names the limit; the last valid value stays",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "Cutoff 4000.00 is outside the allowed range. Use a number from 100 to 3,960 Hz (0.99 x the Nyquist limit of 4,000 Hz). The last valid value is kept."
+  },
+  {
+   "id": "BC1c",
+   "what": "the lowest cutoff, 100 Hz, is accepted",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC1d",
+   "what": "a cutoff of 99 Hz is refused and the last valid value stays",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "Cutoff 99.00 is outside the allowed range. Use a number from 100 to 3,960 Hz (0.99 x the Nyquist limit of 4,000 Hz). The last valid value is kept."
+  },
+  {
+   "id": "BC2a",
+   "what": "orders 1 and 8 work and the slope in view 5 changes with the order (gain at 2,000 Hz)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "order 1 -22.7 dB, order 8 -175.9 dB"
+  },
+  {
+   "id": "BC2b",
+   "what": "order 9 is refused with a message; order 8 stays",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "Order 9 is outside the allowed range. Use a whole number from 1 to 8; order 9 and above is not offered. The last valid value is kept."
+  },
+  {
+   "id": "BC2c",
+   "what": "order 0 is refused",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC3a",
+   "what": "\u03c3 = 0: no NaN, Infinity or \"undefined\" in any text or path, and the SNR reads \"no noise\"",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "{'text': False, 'path': False} note='no noise'"
+  },
+  {
+   "id": "BC3b",
+   "what": "\u03c3 = 0: the error after filtering equals the deterministic error (formula)",
+   "tolerance": 1e-06,
+   "measured": 1.1379786002407855e-15,
+   "passed": true,
+   "note": "measured 0.015344928, formula 0.015344928"
+  },
+  {
+   "id": "BC4a",
+   "what": "cutoff 700 Hz, gap 0 Hz: the map cell formula is within 1% of the 30-run Monte Carlo median (NC1 tolerance); the coincident-tones note appears",
+   "tolerance": 1.0,
+   "measured": 0.03,
+   "passed": true,
+   "note": "Selected cell | cutoff 700 Hz, gap 0 Hz (unwanted tone 440 Hz) | Expected error (formula, order 4) | 0.4126 | Monte Carlo, 30 noise runs (Web Worker) | median 0"
+  },
+  {
+   "id": "BC4b",
+   "what": "cutoff 1200 Hz, gap 760 Hz: the map cell formula is within 1% of the 30-run Monte Carlo median (NC1 tolerance)",
+   "tolerance": 1.0,
+   "measured": 0.41,
+   "passed": true,
+   "note": "Selected cell | cutoff 1,200 Hz, gap 760 Hz (unwanted tone 1,200 Hz) | Expected error (formula, order 4) | 0.2490 | Monte Carlo, 30 noise runs (Web Worker) | me"
+  },
+  {
+   "id": "I1 text",
+   "what": "cutoff field given text ('abc'): rejected, last valid value stays, a message names the limit",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "\"abc\" is not a number. Use a number from 100 to 3,960 Hz (0.99 x the Nyquist limit of 4,000 Hz)."
+  },
+  {
+   "id": "I1 a negative number",
+   "what": "cutoff field given a negative number ('-5'): rejected, last valid value stays, a message names the limit",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "Cutoff -5.00 is outside the allowed range. Use a number from 100 to 3,960 Hz (0.99 x the Nyquist limit of 4,000 Hz). The last valid value is kept."
+  },
+  {
+   "id": "I1 empty",
+   "what": "cutoff field given empty (''): rejected, last valid value stays, a message names the limit",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "\"\" is not a number. Use a number from 100 to 3,960 Hz (0.99 x the Nyquist limit of 4,000 Hz)."
+  },
+  {
+   "id": "I1 an overflowing number",
+   "what": "cutoff field given an overflowing number ('1e999'): rejected, last valid value stays, a message names the limit",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "\"1e999\" is not a number. Use a number from 100 to 3,960 Hz (0.99 x the Nyquist limit of 4,000 Hz)."
+  },
+  {
+   "id": "I1 a decimal comma",
+   "what": "cutoff field given a decimal comma ('12,5'): rejected, last valid value stays, a message names the limit",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "\"12,5\" is not a number: write a decimal point, not a comma (for example 12.5). Use a number from 100 to 3,960 Hz (0.99 x the Nyquist limit of 4,000 Hz)."
+  },
+  {
+   "id": "I2",
+   "what": "a thousands comma is accepted: 1,200 -> 1,200 Hz",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "I3",
+   "what": "noise 0.9 (above 0.8) is refused with a message",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "I4",
+   "what": "gap 2,000 Hz (above 1,500) is refused with a message",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "I5",
+   "what": "no console error or warning during the boundary and invalid-input checks",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "[]"
+  },
+  {
+   "id": "V1",
+   "what": "page values read for the comparison with SciPy",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "{\"gain_db_440\": -0.2, \"gain_db_1200\": -41.2, \"pulse_delay_ms\": 0.62, \"expected_rmse_default\": 0.1004, \"rmse_before_median\": 0.494, \"rmse_after_median\": 0.1006, \"pole_radius_max\": 0.82, \"snr_in_db_default\": 3.2}"
+  },
+  {
+   "id": "K1",
+   "what": "Tab reaches every global control and the controls inside the views",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "missing []"
+  },
+  {
+   "id": "K1b",
+   "what": "Tab reaches the interactive plots of views 1, 2, 3, 5, 8, 9 and the poles of view 6",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "plots [1, 2, 3, 5, 8, 9], poles 12"
+  },
+  {
+   "id": "T1",
+   "what": "T1 by keyboard: expected error 0.1004 with the unwanted tone at 1,200 Hz and 0.3935 at 540 Hz (700 Hz cutoff)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "T2",
+   "what": "T2: view 5 states the gain at 1,200 Hz (about -41 dB; within 5 dB of the answer key)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "-41.2 dB"
+  },
+  {
+   "id": "T2b",
+   "what": "view 5 by keyboard: arrows move the cutoff 10 Hz, Shift+arrow 100 Hz (700 -> 820 Hz)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "fc=820"
+  },
+  {
+   "id": "T3",
+   "what": "T3 by keyboard: view 7 shows the real-time version alone and says a live monitor can use it; its picture says the two-pass version needs the future",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "T4a",
+   "what": "T4: with the tones 100 Hz apart no cutoff gets the expected error below 0.15; the best is about 0.25 near 525 Hz",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "best 0.2453 at 520 Hz"
+  },
+  {
+   "id": "T4b",
+   "what": "T4 by keyboard: arrows move over the map and Enter applies the cell (gap 100 Hz, cutoff 520 Hz) and runs its Monte Carlo check",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "fc=520 fI=540"
+  },
+  {
+   "id": "T5",
+   "what": "T5: in observation mode view 8 says the error is measured against the recorded reference, not the true heartbeat",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "a | distance to the reference record: 0.175 before \u2192 0.178 mV after | about 1.0x more error power (-0.2 dB) | one recording: no spread over "
+  },
+  {
+   "id": "T5b",
+   "what": "observation mode: views 1-5, 7 and 8 carry the Observation badge; view 6 (the same filter in both modes) says so; view 9 (the tone-model map) keeps Simulation",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "['Observation (real ECG)', 'Observation (real ECG)', 'Observation (real ECG)', 'Observation (real ECG)', 'Observation (real ECG)', 'Filter (both modes)', 'Observation (real ECG)', 'Observation (real ECG)', 'Simulation']"
+  },
+  {
+   "id": "T5c",
+   "what": "observation mode: view 3 band comes from Welch segments, is hatched and says so",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "Median over 13 Welch segments of 512 samples (band: 10th to 90th percentile across segments, hatched because this is one"
+  },
+  {
+   "id": "A1",
+   "what": "every role colour has at least 4.5:1 against white (so lines also pass the 3:1 rule)",
+   "tolerance": 4.5,
+   "measured": 4.834490081424352,
+   "passed": true,
+   "note": "want 6.10, unwant 5.02, noise 4.83, obs 15.97, filt 5.39, filter 6.88, muted 7.56, text 15.65, warn 9.28"
+  },
+  {
+   "id": "A2",
+   "what": "all 304 HTML text elements have enough contrast against their own background",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "[]"
+  },
+  {
+   "id": "A3",
+   "what": "text drawn in the hand-made figures with an explicit colour (86 labels) has at least 4.5:1 against white",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "[]"
+  },
+  {
+   "id": "O1",
+   "what": "offline: every control works and the page makes no network request after load",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "requests [] console []"
+  },
+  {
+   "id": "E1",
+   "what": "Download CSV from every view: rectangular tables with a header, no NaN",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "view 1: 200 x 4; view 2: 200 x 6; view 3: 4097 x 4; view 4: 10125 x 3; view 5: 401 x 6; view 6: 4 x 5; view 7: 600 x 5; view 8: 200 x 6; view 9: 9696 x 3"
+  },
+  {
+   "id": "E2",
+   "what": "the \"show data as table\" toggle opens and closes a real table",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "E3",
+   "what": "every layer toggle in view 8 is reversible",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "S1",
+   "what": "dragging the cutoff line with the 30-run ensemble on: p95 time from the change to the views on screen redrawn is at most 100 ms",
+   "tolerance": 100,
+   "measured": 75.5,
+   "passed": true,
+   "note": "n=114, median 47.8 ms, p95 75.5 ms; all dependent views (incl. off-screen) p95 145.0 ms"
+  },
+  {
+   "id": "S1b",
+   "what": "same drag: p95 time for the Web Worker to return the 30-run metrics and view 8 to redraw is at most 100 ms",
+   "tolerance": 100,
+   "measured": 37.89999999990687,
+   "passed": true,
+   "note": "n=54, median 21.4 ms, p95 37.9 ms"
+  },
+  {
+   "id": "S2",
+   "what": "a new noise level: the views on screen redraw within 100 ms (the rest follow in the next frame, the ensemble from the worker)",
+   "tolerance": 100,
+   "measured": 66.70000000018626,
+   "passed": true,
+   "note": "on-screen update 44-67 ms; all seven views 40-124 ms"
+  },
+  {
+   "id": "S3",
+   "what": "first draw of all nine views in under 1 s",
+   "tolerance": 1000,
+   "measured": 347.1999999997206,
+   "passed": true,
+   "note": "347 ms"
+  },
+  {
+   "id": "M1",
+   "what": "with prefers-reduced-motion the page starts with Reduce motion on and Play disabled",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "M2",
+   "what": "Space does not start any motion; a message points to Step",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "M3",
+   "what": "nothing moves by itself (all nine views identical after 0.9 s)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "M4",
+   "what": "changing the order moves the poles in one step (no glide)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "1 redraws"
+  },
+  {
+   "id": "M5",
+   "what": "Step replaces Play with reduced motion: waves (2) and pulse (7) advance one frame; the sieve (5) keeps its static fallback, as Section 4.6 says",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "[2, 7]"
+  },
+  {
+   "id": "M6",
+   "what": "no console errors with reduced motion",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "[]"
+  },
+  {
+   "id": "L1",
+   "what": "390 px: all nine views are inside the screen width, with no sideways scroll",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "viewport 390, page 390, rights [382, 382, 382, 382, 382, 382, 382, 382, 382]"
+  },
+  {
+   "id": "L2",
+   "what": "390 px: buttons, fields and selects are at least 24 x 24 px (WCAG 2.2 target size)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "[]"
+  },
+  {
+   "id": "L3",
+   "what": "390 px: the smallest text in the figures is at least 10 px",
+   "tolerance": 10,
+   "measured": 10,
+   "passed": true,
+   "note": "min 10 px"
+  },
+  {
+   "id": "L4",
+   "what": "no console errors at 390 px",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "[]"
+  },
+  {
+   "id": "H1",
+   "what": "served over http (python -m http.server): the page fetches the CSV files in data/, works, and requests nothing after load",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": "requests after load []; errors []"
+  }
+ ],
+ "page_values": {
+  "gain_db_440": -0.2,
+  "gain_db_1200": -41.2,
+  "pulse_delay_ms": 0.62,
+  "expected_rmse_default": 0.1004,
+  "rmse_before_median": 0.494,
+  "rmse_after_median": 0.1006,
+  "pole_radius_max": 0.82,
+  "snr_in_db_default": 3.2
+ }
+}

@@ -1,0 +1,1012 @@
+{
+ "generated": "2026-11-30T05:40:25.602774+00:00",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "node": "v22.23.5",
+ "summary": {
+  "total": 64,
+  "passed": 64,
+  "failed": []
+ },
+ "nc1_table": [
+  {
+   "group": "pilot",
+   "fT": 440,
+   "fI": 1200,
+   "fc": 700,
+   "order": 4,
+   "expected": 0.10042340151621067,
+   "mc_js_median": 0.10033971063100282,
+   "mc_js_sd": 0.002219441578918741,
+   "mc_scipy_median": 0.10030737663736643,
+   "mc_scipy_sd": 0.0021493734863203494,
+   "diff_vs_js_mc_pct": 0.08340754092426295,
+   "diff_vs_scipy_mc_pct": 0.1156693383216334,
+   "proposal_expected": 0.1004
+  },
+  {
+   "group": "pilot",
+   "fT": 440,
+   "fI": 440,
+   "fc": 700,
+   "order": 4,
+   "expected": 0.41263928686654383,
+   "mc_js_median": 0.4127804922589804,
+   "mc_js_sd": 0.0031332936486245626,
+   "mc_scipy_median": 0.4137405420663922,
+   "mc_scipy_sd": 0.00275600064763761,
+   "diff_vs_js_mc_pct": -0.03420834925211835,
+   "diff_vs_scipy_mc_pct": -0.2661704831603551,
+   "proposal_expected": 0.4126
+  },
+  {
+   "group": "pilot",
+   "fT": 440,
+   "fI": 500,
+   "fc": 700,
+   "order": 4,
+   "expected": 0.4121779778327257,
+   "mc_js_median": 0.4126632892184171,
+   "mc_js_sd": 0.002908134885284468,
+   "mc_scipy_median": 0.4120843977836589,
+   "mc_scipy_sd": 0.0026195559467083085,
+   "diff_vs_js_mc_pct": -0.11760469088747394,
+   "diff_vs_scipy_mc_pct": 0.022708952236505375,
+   "proposal_expected": 0.4122
+  },
+  {
+   "group": "pilot",
+   "fT": 440,
+   "fI": 700,
+   "fc": 700,
+   "order": 4,
+   "expected": 0.23467950004748891,
+   "mc_js_median": 0.23458373900819057,
+   "mc_js_sd": 0.0016379895680965824,
+   "mc_scipy_median": 0.2346311252461002,
+   "mc_scipy_sd": 0.00145386642320206,
+   "diff_vs_js_mc_pct": 0.040821686832681614,
+   "diff_vs_scipy_mc_pct": 0.02061738455969575,
+   "proposal_expected": 0.2347
+  },
+  {
+   "group": "pilot",
+   "fT": 440,
+   "fI": 1200,
+   "fc": 200,
+   "order": 4,
+   "expected": 0.7080295535629015,
+   "mc_js_median": 0.7080470489182025,
+   "mc_js_sd": 0.00015005290924860077,
+   "mc_scipy_median": 0.7079873097670413,
+   "mc_scipy_sd": 0.00018496862681247894,
+   "diff_vs_js_mc_pct": -0.002470931180020841,
+   "diff_vs_scipy_mc_pct": 0.00596674478166026,
+   "proposal_expected": 0.708
+  },
+  {
+   "group": "pilot",
+   "fT": 440,
+   "fI": 1200,
+   "fc": 450,
+   "order": 2,
+   "expected": 0.3460453851834401,
+   "mc_js_median": 0.3460008027698671,
+   "mc_js_sd": 0.001721772680899522,
+   "mc_scipy_median": 0.3457077639757822,
+   "mc_scipy_sd": 0.0015313959898796538,
+   "diff_vs_js_mc_pct": 0.012885060732825693,
+   "diff_vs_scipy_mc_pct": 0.09766086933515883,
+   "proposal_expected": 0.346
+  },
+  {
+   "group": "pilot",
+   "fT": 440,
+   "fI": 1200,
+   "fc": 900,
+   "order": 6,
+   "expected": 0.1147583258530452,
+   "mc_js_median": 0.11494130932473548,
+   "mc_js_sd": 0.0021737938291152494,
+   "mc_scipy_median": 0.11526276490101002,
+   "mc_scipy_sd": 0.002029673163262288,
+   "diff_vs_js_mc_pct": -0.1591973092748722,
+   "diff_vs_scipy_mc_pct": -0.4376426753236795,
+   "proposal_expected": 0.1148
+  },
+  {
+   "group": "pilot",
+   "fT": 300,
+   "fI": 800,
+   "fc": 500,
+   "order": 3,
+   "expected": 0.0904431164428205,
+   "mc_js_median": 0.0907250661124055,
+   "mc_js_sd": 0.002000499731659432,
+   "mc_scipy_median": 0.09059761285015645,
+   "mc_scipy_sd": 0.002103056472383115,
+   "diff_vs_js_mc_pct": -0.31077372733535613,
+   "diff_vs_scipy_mc_pct": -0.17053032908436183,
+   "proposal_expected": 0.0904
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 440,
+   "fc": 300,
+   "order": 4,
+   "expected": 0.6619848656602348,
+   "mc_js_median": 0.6619943844900692,
+   "mc_js_sd": 0.00023355173807430255,
+   "mc_scipy_median": 0.6619350851380256,
+   "mc_scipy_sd": 0.0002632923986379595,
+   "diff_vs_js_mc_pct": -0.0014379019002808135,
+   "diff_vs_scipy_mc_pct": 0.007520453791753923
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 590,
+   "fc": 300,
+   "order": 4,
+   "expected": 0.6800715847539558,
+   "mc_js_median": 0.6800813906380132,
+   "mc_js_sd": 0.00022934792800838544,
+   "mc_scipy_median": 0.6800219748274061,
+   "mc_scipy_sd": 0.00025815207083400955,
+   "diff_vs_js_mc_pct": -0.0014418691927753358,
+   "diff_vs_scipy_mc_pct": 0.007295341678070777
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 840,
+   "fc": 300,
+   "order": 4,
+   "expected": 0.6800704862280315,
+   "mc_js_median": 0.6800802504688446,
+   "mc_js_sd": 0.0002293541177674524,
+   "mc_scipy_median": 0.6800209725079518,
+   "mc_scipy_sd": 0.00025814290403595617,
+   "diff_vs_js_mc_pct": -0.001435748326228392,
+   "diff_vs_scipy_mc_pct": 0.007281204857112478
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 1200,
+   "fc": 300,
+   "order": 4,
+   "expected": 0.6800704944085856,
+   "mc_js_median": 0.680080257599964,
+   "mc_js_sd": 0.0002293542675462284,
+   "mc_scipy_median": 0.6800209827604282,
+   "mc_scipy_sd": 0.00025814303773986403,
+   "diff_vs_js_mc_pct": -0.0014355940007648726,
+   "diff_vs_scipy_mc_pct": 0.007280900062278661
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 1440,
+   "fc": 300,
+   "order": 4,
+   "expected": 0.6800704937489064,
+   "mc_js_median": 0.6800802570039785,
+   "mc_js_sd": 0.00022935426585456221,
+   "mc_scipy_median": 0.6800209820046679,
+   "mc_scipy_sd": 0.00025814301589518075,
+   "diff_vs_js_mc_pct": -0.0014356033676166113,
+   "diff_vs_scipy_mc_pct": 0.00728091419952559
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 440,
+   "fc": 500,
+   "order": 4,
+   "expected": 0.15483945664728355,
+   "mc_js_median": 0.15473424415002598,
+   "mc_js_sd": 0.0022913997426965774,
+   "mc_scipy_median": 0.15553198178849353,
+   "mc_scipy_sd": 0.0020997974971228646,
+   "diff_vs_js_mc_pct": 0.06799561262957887,
+   "diff_vs_scipy_mc_pct": -0.44526221118416087
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 590,
+   "fc": 500,
+   "order": 4,
+   "expected": 0.21966534767098242,
+   "mc_js_median": 0.21949654322684048,
+   "mc_js_sd": 0.0022283446000305393,
+   "mc_scipy_median": 0.21931455305237885,
+   "mc_scipy_sd": 0.002100852984521149,
+   "diff_vs_js_mc_pct": 0.07690528591490775,
+   "diff_vs_scipy_mc_pct": 0.159950451860702
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 840,
+   "fc": 500,
+   "order": 4,
+   "expected": 0.20212590140046402,
+   "mc_js_median": 0.20216023945577663,
+   "mc_js_sd": 0.00238745389222411,
+   "mc_scipy_median": 0.20165680015318888,
+   "mc_scipy_sd": 0.0021543576101136783,
+   "diff_vs_js_mc_pct": -0.016985563236893153,
+   "diff_vs_scipy_mc_pct": 0.23262356980711107
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 1200,
+   "fc": 500,
+   "order": 4,
+   "expected": 0.20205368694582254,
+   "mc_js_median": 0.2020874805081258,
+   "mc_js_sd": 0.002388309033364239,
+   "mc_scipy_median": 0.2015825054251612,
+   "mc_scipy_sd": 0.0021548853785390747,
+   "diff_vs_js_mc_pct": -0.016722244355904525,
+   "diff_vs_scipy_mc_pct": 0.23374127614277374
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 1440,
+   "fc": 500,
+   "order": 4,
+   "expected": 0.2020535234864972,
+   "mc_js_median": 0.20208731551502224,
+   "mc_js_sd": 0.00238831077437578,
+   "mc_scipy_median": 0.20158235030820276,
+   "mc_scipy_sd": 0.0021548879756567076,
+   "diff_vs_js_mc_pct": -0.01672149904061726,
+   "diff_vs_scipy_mc_pct": 0.233737317564775
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 440,
+   "fc": 700,
+   "order": 4,
+   "expected": 0.41263928686654383,
+   "mc_js_median": 0.4127804922589804,
+   "mc_js_sd": 0.0031332936486245626,
+   "mc_scipy_median": 0.4137405420663922,
+   "mc_scipy_sd": 0.00275600064763761,
+   "diff_vs_js_mc_pct": -0.03420834925211835,
+   "diff_vs_scipy_mc_pct": -0.2661704831603551
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 590,
+   "fc": 700,
+   "order": 4,
+   "expected": 0.35663254497140157,
+   "mc_js_median": 0.35646301424661664,
+   "mc_js_sd": 0.0023824724063746206,
+   "mc_scipy_median": 0.35688673272560784,
+   "mc_scipy_sd": 0.002911628842611937,
+   "diff_vs_js_mc_pct": 0.0475591346112747,
+   "diff_vs_scipy_mc_pct": -0.07122364910149281
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 840,
+   "fc": 700,
+   "order": 4,
+   "expected": 0.1248145076123412,
+   "mc_js_median": 0.12486553716639208,
+   "mc_js_sd": 0.0018693553618803192,
+   "mc_scipy_median": 0.12489305571548703,
+   "mc_scipy_sd": 0.0017399416242943778,
+   "diff_vs_js_mc_pct": -0.040867604632077725,
+   "diff_vs_scipy_mc_pct": -0.06289229028455523
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 1200,
+   "fc": 700,
+   "order": 4,
+   "expected": 0.10042340151621067,
+   "mc_js_median": 0.10033971063100282,
+   "mc_js_sd": 0.002219441578918741,
+   "mc_scipy_median": 0.10030737663736643,
+   "mc_scipy_sd": 0.0021493734863203494,
+   "diff_vs_js_mc_pct": 0.08340754092426295,
+   "diff_vs_scipy_mc_pct": 0.1156693383216334
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 1440,
+   "fc": 700,
+   "order": 4,
+   "expected": 0.10035697566167807,
+   "mc_js_median": 0.10027227134337054,
+   "mc_js_sd": 0.0022213058469644884,
+   "mc_scipy_median": 0.1002406515073887,
+   "mc_scipy_sd": 0.0021507545869804317,
+   "diff_vs_js_mc_pct": 0.0844743189445385,
+   "diff_vs_scipy_mc_pct": 0.11604489051111333
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 440,
+   "fc": 900,
+   "order": 4,
+   "expected": 0.43631079282352037,
+   "mc_js_median": 0.4364329858127446,
+   "mc_js_sd": 0.0031668026112107047,
+   "mc_scipy_median": 0.437376361215595,
+   "mc_scipy_sd": 0.002807329429216182,
+   "diff_vs_js_mc_pct": -0.027998110407867483,
+   "diff_vs_scipy_mc_pct": -0.2436273394184063
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 590,
+   "fc": 900,
+   "order": 4,
+   "expected": 0.42785695539309426,
+   "mc_js_median": 0.42789647546842796,
+   "mc_js_sd": 0.0028078395448190565,
+   "mc_scipy_median": 0.427953525072984,
+   "mc_scipy_sd": 0.0033726701612754304,
+   "diff_vs_js_mc_pct": -0.009235896437431723,
+   "diff_vs_scipy_mc_pct": -0.022565459619305894
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 840,
+   "fc": 900,
+   "order": 4,
+   "expected": 0.2959718707959327,
+   "mc_js_median": 0.29620909029324394,
+   "mc_js_sd": 0.002157240843931642,
+   "mc_scipy_median": 0.2963921914302443,
+   "mc_scipy_sd": 0.001857430613788102,
+   "diff_vs_js_mc_pct": -0.08008515102504443,
+   "diff_vs_scipy_mc_pct": -0.14181231708007003
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 1200,
+   "fc": 900,
+   "order": 4,
+   "expected": 0.1165311507543009,
+   "mc_js_median": 0.11662185667165016,
+   "mc_js_sd": 0.0020620874723307515,
+   "mc_scipy_median": 0.11694783450387111,
+   "mc_scipy_sd": 0.0019550709544388207,
+   "diff_vs_js_mc_pct": -0.07777780249601518,
+   "diff_vs_scipy_mc_pct": -0.35629881591046075
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 1440,
+   "fc": 900,
+   "order": 4,
+   "expected": 0.11278970548674218,
+   "mc_js_median": 0.1129039146246491,
+   "mc_js_sd": 0.002153897911696799,
+   "mc_scipy_median": 0.11324105886124938,
+   "mc_scipy_sd": 0.002019186421809595,
+   "diff_vs_js_mc_pct": -0.10115604785415622,
+   "diff_vs_scipy_mc_pct": -0.39857749392844255
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 440,
+   "fc": 1200,
+   "order": 4,
+   "expected": 0.443710081693481,
+   "mc_js_median": 0.4438311551612444,
+   "mc_js_sd": 0.0031356424761719032,
+   "mc_scipy_median": 0.4447850366656387,
+   "mc_scipy_sd": 0.002848539101806704,
+   "diff_vs_js_mc_pct": -0.027279172801519813,
+   "diff_vs_scipy_mc_pct": -0.24167966175664413
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 590,
+   "fc": 1200,
+   "order": 4,
+   "expected": 0.44301822388238826,
+   "mc_js_median": 0.4430996515350313,
+   "mc_js_sd": 0.0028489112505086203,
+   "mc_scipy_median": 0.4430085082799473,
+   "mc_scipy_sd": 0.0034047710902387588,
+   "diff_vs_js_mc_pct": -0.018376826152066705,
+   "diff_vs_scipy_mc_pct": 0.0021930961278116
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 840,
+   "fc": 1200,
+   "order": 4,
+   "expected": 0.42770908515700007,
+   "mc_js_median": 0.42799725634436137,
+   "mc_js_sd": 0.0029763646244841957,
+   "mc_scipy_median": 0.4285978674271458,
+   "mc_scipy_sd": 0.00270175256278202,
+   "diff_vs_js_mc_pct": -0.06733014828708139,
+   "diff_vs_scipy_mc_pct": -0.2073697369240346
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 1200,
+   "fc": 1200,
+   "order": 4,
+   "expected": 0.24897983491624925,
+   "mc_js_median": 0.2498028038164125,
+   "mc_js_sd": 0.0013130086166068186,
+   "mc_scipy_median": 0.24920975090108502,
+   "mc_scipy_sd": 0.0018624351003635135,
+   "diff_vs_js_mc_pct": -0.32944742316346476,
+   "diff_vs_scipy_mc_pct": -0.0922580212068147
+  },
+  {
+   "group": "grid",
+   "fT": 440,
+   "fI": 1440,
+   "fc": 1200,
+   "order": 4,
+   "expected": 0.14453273904004169,
+   "mc_js_median": 0.14451139368688476,
+   "mc_js_sd": 0.001919851689601357,
+   "mc_scipy_median": 0.14475345618538205,
+   "mc_scipy_sd": 0.0017874059436994104,
+   "diff_vs_js_mc_pct": 0.014770706040789783,
+   "diff_vs_scipy_mc_pct": -0.15247797956388087
+  }
+ ],
+ "checks": [
+  {
+   "id": "NC2",
+   "what": "Hann FFT amplitude, default (seed 2026, sigma .25, fi 1200); max |JS - NumPy| over 4097 bins (a.u.)",
+   "tolerance": 1e-09,
+   "measured": 1.1546319456101628e-14,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC2",
+   "what": "Hann FFT amplitude, sigma .5, seed 3001; max |JS - NumPy| over 4097 bins (a.u.)",
+   "tolerance": 1e-09,
+   "measured": 1.1435297153639112e-14,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC2",
+   "what": "Hann FFT amplitude, fi 700, seed 3002; max |JS - NumPy| over 4097 bins (a.u.)",
+   "tolerance": 1e-09,
+   "measured": 1.3695641842836892e-14,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC2",
+   "what": "Hann FFT amplitude, sigma 0 (no noise); max |JS - NumPy| over 4097 bins (a.u.)",
+   "tolerance": 1e-09,
+   "measured": 1.3661790783213527e-14,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC3",
+   "what": "spectrogram, window 64 samples, 75% overlap; max |JS - SciPy| relative to max (shape (33, 509), same shape)",
+   "tolerance": 1e-09,
+   "measured": 6.603672854208593e-16,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC3",
+   "what": "spectrogram frame centres, window 64; max difference in seconds",
+   "tolerance": 1e-12,
+   "measured": 0.0,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC3",
+   "what": "spectrogram, window 256 samples, 75% overlap; max |JS - SciPy| relative to max (shape (129, 125), same shape)",
+   "tolerance": 1e-09,
+   "measured": 1.6122750742994343e-15,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC3",
+   "what": "spectrogram frame centres, window 256; max difference in seconds",
+   "tolerance": 1e-12,
+   "measured": 0.0,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC3",
+   "what": "spectrogram, window 1024 samples, 75% overlap; max |JS - SciPy| relative to max (shape (513, 29), same shape)",
+   "tolerance": 1e-09,
+   "measured": 8.289911213516023e-15,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC3",
+   "what": "spectrogram frame centres, window 1024; max difference in seconds",
+   "tolerance": 1e-12,
+   "measured": 0.0,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC4",
+   "what": "filtered output (sosfiltfilt, odd padding) for orders 1-8 x cutoffs 100/700/3000 Hz (24 designs); max |JS - SciPy|",
+   "tolerance": 1e-09,
+   "measured": 2.3703261575747092e-14,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC4",
+   "what": "poles of the same designs; max |JS - SciPy| (matched by angle)",
+   "tolerance": 1e-09,
+   "measured": 3.7763906117083025e-15,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC4",
+   "what": "group delay (samples) on 41 frequencies; max relative |JS - SciPy|",
+   "tolerance": 1e-09,
+   "measured": 5.121854721208166e-13,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC4",
+   "what": "applied gain |H|^2 (closed form) against sosfreqz; max |difference|",
+   "tolerance": 1e-09,
+   "measured": 6.872280522429719e-14,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC4",
+   "what": "causal impulse response (512 samples); max |JS - SciPy sosfilt|",
+   "tolerance": 1e-09,
+   "measured": 1.6445178552260131e-15,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC4",
+   "what": "zero-phase impulse response (512 samples); max |JS - SciPy sosfiltfilt|",
+   "tolerance": 1e-09,
+   "measured": 1.717376241217039e-15,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC4",
+   "what": "all poles inside the unit circle (largest radius over the 24 designs; must be < 1)",
+   "tolerance": 1.0,
+   "measured": 0.9848087630711577,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC1",
+   "what": "analytic expected RMSE vs median of 60 seeded runs (JS noise + JS filter) in 33 cases (8 pilot + 5x5 grid, sigma .25); largest |difference| in %",
+   "tolerance": 1.0,
+   "measured": 0.32944742316346476,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC1",
+   "what": "analytic expected RMSE vs median of 60 seeded runs (NumPy noise + SciPy filter) in 33 cases; largest |difference| in %",
+   "tolerance": 1.0,
+   "measured": 0.44526221118416087,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC1",
+   "what": "analytic expected RMSE vs the 'Expected RMSE' column printed in the proposal's pilot table; largest |difference| in % (4-decimal rounding)",
+   "tolerance": 0.06,
+   "measured": 0.047695180111184676,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC1",
+   "what": "cutoff 100 Hz and 3,960 Hz (0.99 x Nyquist): no NaN or infinite value in output, spectrum, gain, metrics; poles inside the unit circle (largest radius 0.988051)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC2",
+   "what": "orders 1 and 8 work; order 9, order 0 and a cutoff at Nyquist are refused (RangeError); the gain at 1,200 Hz falls from -12.6 dB (order 1) to -82.2 dB (order 8)",
+   "tolerance": null,
+   "measured": null,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC3",
+   "what": "sigma = 0: RMSE after filtering equals the deterministic (closed-form) error; |difference| relative",
+   "tolerance": 0.001,
+   "measured": 7.4495964952348e-14,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC3",
+   "what": "sigma = 0: every quantity finite and the 30 seeds give identical RMSE (spread of RMSE across seeds)",
+   "tolerance": 1e-12,
+   "measured": 0.0,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC4",
+   "what": "gap 0: analytic vs SciPy Monte Carlo median (60 seeds), |difference| in %",
+   "tolerance": 1.0,
+   "measured": 0.2661704831603551,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC4",
+   "what": "gap 0: analytic vs JS Monte Carlo median (60 seeds), |difference| in %",
+   "tolerance": 1.0,
+   "measured": 0.03420834925211835,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC4",
+   "what": "interferer at cutoff: analytic vs SciPy Monte Carlo median (60 seeds), |difference| in %",
+   "tolerance": 1.0,
+   "measured": 0.02061738455969575,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC4",
+   "what": "interferer at cutoff: analytic vs JS Monte Carlo median (60 seeds), |difference| in %",
+   "tolerance": 1.0,
+   "measured": 0.040821686832681614,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC4",
+   "what": "gap 0 and cutoff on the tone: analytic vs SciPy Monte Carlo median (60 seeds), |difference| in %",
+   "tolerance": 1.0,
+   "measured": 0.0636733700421388,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BC4",
+   "what": "gap 0 and cutoff on the tone: analytic vs JS Monte Carlo median (60 seeds), |difference| in %",
+   "tolerance": 1.0,
+   "measured": 0.10290718429291079,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "P1",
+   "what": "Project 1 sample row, index 512, reference: JS vs the value printed in the proposal (6 digits)",
+   "tolerance": 6e-06,
+   "measured": 7.449797645442402e-08,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "P1",
+   "what": "Project 1 sample row, index 512, interference: JS vs the value printed in the proposal (6 digits)",
+   "tolerance": 6e-06,
+   "measured": 9.022290436977443e-08,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "P1",
+   "what": "Project 1 sample row, index 512, noise: JS vs the value printed in the proposal (6 digits)",
+   "tolerance": 6e-06,
+   "measured": 2.3142724128732972e-07,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "P1",
+   "what": "Project 1 sample row, index 512, observed: JS vs the value printed in the proposal (6 digits)",
+   "tolerance": 6e-06,
+   "measured": 2.157023133858571e-07,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "P1",
+   "what": "Project 1 sample row, index 512, filtered: JS vs the value printed in the proposal (6 digits)",
+   "tolerance": 6e-06,
+   "measured": 3.2108770942063103e-07,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "P1",
+   "what": "Project 1 default RMSE before filtering (0.4910), |difference|",
+   "tolerance": 5e-05,
+   "measured": 4.533446553350862e-05,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "P1",
+   "what": "Project 1 default RMSE after filtering (0.0998), |difference|",
+   "tolerance": 5e-05,
+   "measured": 1.4610795085939765e-05,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "P1",
+   "what": "Project 1 default SNR before (3.17 dB), |difference|",
+   "tolerance": 0.005,
+   "measured": 0.0006560752833650874,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "P1",
+   "what": "Project 1 default SNR after (17.01 dB), |difference|",
+   "tolerance": 0.005,
+   "measured": 0.0023984486294281737,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "QUOTE",
+   "what": "applied gain at 440 Hz, default filter: proposal says -0.2 dB",
+   "tolerance": 0.05,
+   "measured": 0.015178267875357393,
+   "passed": true,
+   "note": "measured -0.185 dB"
+  },
+  {
+   "id": "QUOTE",
+   "what": "applied gain at 1,200 Hz, default filter: proposal says -41 dB",
+   "tolerance": 0.5,
+   "measured": 0.17569283286119486,
+   "passed": true,
+   "note": "measured -41.176 dB"
+  },
+  {
+   "id": "QUOTE",
+   "what": "pole radii of the default order-4 design: proposal says 0.82 and 0.59",
+   "tolerance": 0.005,
+   "measured": 0.0,
+   "passed": true,
+   "note": "[0.59, 0.82]"
+  },
+  {
+   "id": "QUOTE",
+   "what": "largest pole radius, order 8 at 700 Hz: proposal says 0.90",
+   "tolerance": 0.005,
+   "measured": 0.0027679955675969925,
+   "passed": true,
+   "note": "measured 0.9028"
+  },
+  {
+   "id": "QUOTE",
+   "what": "causal group delay at 440 Hz, default filter: proposal says about 0.75 ms",
+   "tolerance": 0.05,
+   "measured": 0.004880040591810797,
+   "passed": true,
+   "note": "measured 0.745 ms"
+  },
+  {
+   "id": "QUOTE",
+   "what": "expected RMSE, default setting: proposal says 0.1004",
+   "tolerance": 5e-05,
+   "measured": 2.3401516210663775e-05,
+   "passed": true,
+   "note": "measured 0.10042"
+  },
+  {
+   "id": "QUOTE",
+   "what": "expected RMSE with the interferer at 540 Hz, cutoff 700: proposal says 0.3935",
+   "tolerance": 5e-05,
+   "measured": 3.1186519277415226e-05,
+   "passed": true,
+   "note": "measured 0.39347"
+  },
+  {
+   "id": "QUOTE",
+   "what": "expected RMSE at a 200 Hz cutoff: proposal says 0.708",
+   "tolerance": 0.0005,
+   "measured": 2.9553562901574182e-05,
+   "passed": true,
+   "note": "measured 0.70803"
+  },
+  {
+   "id": "QUOTE",
+   "what": "task T4 (interferer 100 Hz above the target, order 4): best expected RMSE about 0.25 near 525 Hz",
+   "tolerance": 0.01,
+   "measured": 0.005112729621972678,
+   "passed": true,
+   "note": "measured best 0.2449 at 515 Hz"
+  },
+  {
+   "id": "SPEED-core",
+   "what": "JS core recompute after a 'sigmaChange' (median of repeats, ms); the whole page must update within 100 ms",
+   "tolerance": 100,
+   "measured": 11.964345999999978,
+   "passed": true,
+   "note": "max 28.1 ms"
+  },
+  {
+   "id": "SPEED-core",
+   "what": "JS core recompute after a 'cutoffChange' (median of repeats, ms); the whole page must update within 100 ms",
+   "tolerance": 100,
+   "measured": 5.265871000000061,
+   "passed": true,
+   "note": "max 18.6 ms"
+  },
+  {
+   "id": "SPEED-core",
+   "what": "JS core recompute after a 'interfererChange' (median of repeats, ms); the whole page must update within 100 ms",
+   "tolerance": 100,
+   "measured": 14.663908999999876,
+   "passed": true,
+   "note": "max 23.4 ms"
+  },
+  {
+   "id": "SPEED-core",
+   "what": "JS core recompute after a 'mapRecompute' (median of repeats, ms); the whole page must update within 100 ms",
+   "tolerance": 100,
+   "measured": 1.436627000000044,
+   "passed": true,
+   "note": "max 2.8 ms"
+  },
+  {
+   "id": "MC-CELL",
+   "what": "Monte Carlo check of a map cell (view 9): 30 per-seed RMSE values, JavaScript worker code against SciPy sosfiltfilt with the same seeds, 5 cells; max |difference|",
+   "tolerance": 1e-09,
+   "measured": 2.8033131371785203e-15,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BUNDLE",
+   "what": "design_map.csv (aggregated with DuckDB SQL): median and quartiles of 7 cells against a fresh SciPy run with the same seeds; max |difference|",
+   "tolerance": 1e-09,
+   "measured": 4.5737913456633805e-11,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BUNDLE",
+   "what": "design_map.csv expected RMSE against an independent sosfreqz noise integral (2^16 points), relative difference, 7 cells",
+   "tolerance": 0.0001,
+   "measured": 1.685767635550641e-10,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BUNDLE",
+   "what": "trace_simulation.csv observed and filtered columns against a fresh NumPy/SciPy run (seed 2026); max |difference| (12 significant digits stored)",
+   "tolerance": 1e-09,
+   "measured": 4.99889019067723e-12,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "BUNDLE",
+   "what": "filter_response.csv applied gain (order 4, 700 Hz) against sosfreqz, max relative difference above -200 dB (8 significant digits are stored)",
+   "tolerance": 1e-07,
+   "measured": 4.4303598969171235e-08,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "PULSE",
+   "what": "view 7 pulse through the one-pass filter (3 settings), JavaScript against SciPy sosfilt; max |difference|",
+   "tolerance": 1e-09,
+   "measured": 1.1657341758564144e-15,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "QUOTE",
+   "what": "pulse delay at the default (pulse 1.5 ms wide): proposal Figure 6 says 'late by about 0.62 ms (five samples)'",
+   "tolerance": 0.005,
+   "measured": 0.0009975079104967977,
+   "passed": true,
+   "note": "measured 0.6210 ms"
+  },
+  {
+   "id": "NC5",
+   "what": "mixer: measured SNR against the target in all 36 cases (records 118 and 119; bw, em, ma; 24 to -6 dB), max |difference| in dB",
+   "tolerance": 0.1,
+   "measured": 1.7763568394002505e-15,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC5",
+   "what": "mixer: JavaScript (page) against NumPy, noise gain g (relative) in 36 cases and the mixed record (118, em, 6 dB, mV)",
+   "tolerance": 1e-09,
+   "measured": 6.046384398300089e-15,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC5",
+   "what": "mixer against the published record 118e06 (seconds 330-340): largest |difference| in microvolts after removing a constant offset; the page says 'reproduces' only below one quantization step (5 uV)",
+   "tolerance": null,
+   "measured": 3008.0915531160504,
+   "passed": true,
+   "note": "reported, not a pass/fail limit: 3008 uV, so the page says 'approximates'. nst's own gain 1.4831 against the formula's 0.2029"
+  },
+  {
+   "id": "NC5",
+   "what": "observation mode default (118 + em at 6 dB, 31.5 Hz, order 4): JavaScript filtered record against SciPy; max |difference| in mV",
+   "tolerance": 1e-09,
+   "measured": 1.199040866595169e-14,
+   "passed": true,
+   "note": ""
+  },
+  {
+   "id": "NC5",
+   "what": "observation-mode band (view 3): median over 13 Welch segments, JavaScript against NumPy; max |difference| in dB",
+   "tolerance": 1e-09,
+   "measured": 2.1167068098293385e-11,
+   "passed": true,
+   "note": ""
+  }
+ ],
+ "reference_values": {
+  "gain_db_440": -0.18482173212463576,
+  "gain_db_1200": -41.1756928328612,
+  "pulse_delay_ms": 0.6209975079104968,
+  "expected_rmse_default": 0.1004234015,
+  "mc_median_500_100": 0.25035400407091424,
+  "rmse_before_median": 0.49390327818104135,
+  "rmse_after_median": 0.10058677080782044,
+  "rmse_after_q1": 0.09885774272904715,
+  "rmse_after_q3": 0.1028096476421195,
+  "pole_radius_max": 0.8165377940880325,
+  "snr_in_db_default": 3.170656075283368,
+  "ecg_rmse_after_default": 0.17838636076983586
+ }
+}

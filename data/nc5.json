@@ -1,0 +1,326 @@
+{
+ "cases": [
+  {
+   "record": "118",
+   "noise": "bw",
+   "target_db": 24,
+   "measured_db": 24.0,
+   "error_db": 0.0,
+   "gain": 0.06868534663582765
+  },
+  {
+   "record": "118",
+   "noise": "bw",
+   "target_db": 18,
+   "measured_db": 18.0,
+   "error_db": 0.0,
+   "gain": 0.1370452837330414
+  },
+  {
+   "record": "118",
+   "noise": "bw",
+   "target_db": 12,
+   "measured_db": 12.0,
+   "error_db": 0.0,
+   "gain": 0.27344129007675516
+  },
+  {
+   "record": "118",
+   "noise": "bw",
+   "target_db": 6,
+   "measured_db": 6.0,
+   "error_db": 0.0,
+   "gain": 0.5455871014466234
+  },
+  {
+   "record": "118",
+   "noise": "bw",
+   "target_db": 0,
+   "measured_db": 0.0,
+   "error_db": 0.0,
+   "gain": 1.0885893830495506
+  },
+  {
+   "record": "118",
+   "noise": "bw",
+   "target_db": -6,
+   "measured_db": -6.0,
+   "error_db": 0.0,
+   "gain": 2.1720213724739907
+  },
+  {
+   "record": "118",
+   "noise": "em",
+   "target_db": 24,
+   "measured_db": 24.0,
+   "error_db": 0.0,
+   "gain": 0.025548602675808243
+  },
+  {
+   "record": "118",
+   "noise": "em",
+   "target_db": 18,
+   "measured_db": 18.0,
+   "error_db": 0.0,
+   "gain": 0.05097616411915326
+  },
+  {
+   "record": "118",
+   "noise": "em",
+   "target_db": 12,
+   "measured_db": 12.0,
+   "error_db": 0.0,
+   "gain": 0.10171081922861527
+  },
+  {
+   "record": "118",
+   "noise": "em",
+   "target_db": 6,
+   "measured_db": 6.0,
+   "error_db": 0.0,
+   "gain": 0.20293976463146815
+  },
+  {
+   "record": "118",
+   "noise": "em",
+   "target_db": 0,
+   "measured_db": -9.643274665532871e-16,
+   "error_db": -9.643274665532871e-16,
+   "gain": 0.4049180645778227
+  },
+  {
+   "record": "118",
+   "noise": "em",
+   "target_db": -6,
+   "measured_db": -6.000000000000001,
+   "error_db": -8.881784197001252e-16,
+   "gain": 0.8079177549022648
+  },
+  {
+   "record": "118",
+   "noise": "ma",
+   "target_db": 24,
+   "measured_db": 24.0,
+   "error_db": 0.0,
+   "gain": 0.06653681916465531
+  },
+  {
+   "record": "118",
+   "noise": "ma",
+   "target_db": 18,
+   "measured_db": 18.0,
+   "error_db": 0.0,
+   "gain": 0.13275840783713586
+  },
+  {
+   "record": "118",
+   "noise": "ma",
+   "target_db": 12,
+   "measured_db": 12.000000000000002,
+   "error_db": 1.7763568394002505e-15,
+   "gain": 0.26488784815270633
+  },
+  {
+   "record": "118",
+   "noise": "ma",
+   "target_db": 6,
+   "measured_db": 6.0,
+   "error_db": 0.0,
+   "gain": 0.528520741112294
+  },
+  {
+   "record": "118",
+   "noise": "ma",
+   "target_db": 0,
+   "measured_db": 0.0,
+   "error_db": 0.0,
+   "gain": 1.0545375174207834
+  },
+  {
+   "record": "118",
+   "noise": "ma",
+   "target_db": -6,
+   "measured_db": -6.0,
+   "error_db": 0.0,
+   "gain": 2.1040789682305276
+  },
+  {
+   "record": "119",
+   "noise": "bw",
+   "target_db": 24,
+   "measured_db": 24.0,
+   "error_db": 0.0,
+   "gain": 0.12515330216726342
+  },
+  {
+   "record": "119",
+   "noise": "bw",
+   "target_db": 18,
+   "measured_db": 18.0,
+   "error_db": 0.0,
+   "gain": 0.24971366740825365
+  },
+  {
+   "record": "119",
+   "noise": "bw",
+   "target_db": 12,
+   "measured_db": 12.0,
+   "error_db": 0.0,
+   "gain": 0.4982442701123611
+  },
+  {
+   "record": "119",
+   "noise": "bw",
+   "target_db": 6,
+   "measured_db": 6.0,
+   "error_db": 0.0,
+   "gain": 0.9941280158043694
+  },
+  {
+   "record": "119",
+   "noise": "bw",
+   "target_db": 0,
+   "measured_db": 0.0,
+   "error_db": 0.0,
+   "gain": 1.9835461661892448
+  },
+  {
+   "record": "119",
+   "noise": "bw",
+   "target_db": -6,
+   "measured_db": -6.0,
+   "error_db": 0.0,
+   "gain": 3.9576949153983985
+  },
+  {
+   "record": "119",
+   "noise": "em",
+   "target_db": 24,
+   "measured_db": 24.0,
+   "error_db": 0.0,
+   "gain": 0.046552753203532755
+  },
+  {
+   "record": "119",
+   "noise": "em",
+   "target_db": 18,
+   "measured_db": 18.0,
+   "error_db": 0.0,
+   "gain": 0.0928849541250557
+  },
+  {
+   "record": "119",
+   "noise": "em",
+   "target_db": 12,
+   "measured_db": 12.0,
+   "error_db": 0.0,
+   "gain": 0.18532984859333682
+  },
+  {
+   "record": "119",
+   "noise": "em",
+   "target_db": 6,
+   "measured_db": 6.0,
+   "error_db": 0.0,
+   "gain": 0.36978166273717317
+  },
+  {
+   "record": "119",
+   "noise": "em",
+   "target_db": 0,
+   "measured_db": 0.0,
+   "error_db": 0.0,
+   "gain": 0.7378114164260136
+  },
+  {
+   "record": "119",
+   "noise": "em",
+   "target_db": -6,
+   "measured_db": -6.0,
+   "error_db": 0.0,
+   "gain": 1.4721273147486358
+  },
+  {
+   "record": "119",
+   "noise": "ma",
+   "target_db": 24,
+   "measured_db": 24.0,
+   "error_db": 0.0,
+   "gain": 0.12123841608188059
+  },
+  {
+   "record": "119",
+   "noise": "ma",
+   "target_db": 18,
+   "measured_db": 18.0,
+   "error_db": 0.0,
+   "gain": 0.24190244273469327
+  },
+  {
+   "record": "119",
+   "noise": "ma",
+   "target_db": 12,
+   "measured_db": 12.0,
+   "error_db": 0.0,
+   "gain": 0.48265882788745096
+  },
+  {
+   "record": "119",
+   "noise": "ma",
+   "target_db": 6,
+   "measured_db": 6.000000000000001,
+   "error_db": 8.881784197001252e-16,
+   "gain": 0.9630309702708814
+  },
+  {
+   "record": "119",
+   "noise": "ma",
+   "target_db": 0,
+   "measured_db": 9.64327466553287e-16,
+   "error_db": 9.64327466553287e-16,
+   "gain": 1.921499403129405
+  },
+  {
+   "record": "119",
+   "noise": "ma",
+   "target_db": -6,
+   "measured_db": -6.0,
+   "error_db": 0.0,
+   "gain": 3.8338953472992974
+  }
+ ],
+ "max_snr_error_db": 1.7763568394002505e-15,
+ "snr_within_0_1_db": true,
+ "vs_118e06": {
+  "excerpt_s": [
+   330.0,
+   340.0
+  ],
+  "constant_offset_mv": -5.6480577688848985,
+  "max_abs_difference_uv": 3008.0915531160504,
+  "rms_difference_uv": 1125.306290736971,
+  "quantization_step_uv": 5.0,
+  "mixer_gain": 0.20293976463146815,
+  "nst_gain_least_squares": 1.4831118544784692,
+  "nst_fit_residual_rms_uv": 1.9607880142244687,
+  "nst_fit_residual_max_uv": 6.051830927315649,
+  "nst_gain_ratio_db": 17.276135077498424
+ },
+ "verdict": "approximates",
+ "dropped_excerpts": [],
+ "settling": {
+  "trim_s": 1.0,
+  "slowest": [
+   {
+    "order": 4,
+    "cutoff_hz": 5,
+    "half_length_s": 0.5055555555555555
+   },
+   {
+    "order": 8,
+    "cutoff_hz": 5,
+    "half_length_s": 0.9694444444444444
+   }
+  ]
+ }
+}
