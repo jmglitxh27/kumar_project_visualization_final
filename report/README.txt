@@ -11,7 +11,6 @@ Needs: IEEEtran.cls (built into Overleaf and TeX Live), tikz, pgfplots, booktabs
 multirow, listings, xcolor, hyperref, helvet. The reference list is inside main.tex (no .bib file).
 
 Red bracketed text marks what only you can fill in (search main.tex for \fillin):
-  - \site at the top: your live Vercel address
   - \reportdate at the top: the submission date
   - abstract and conclusion: one sentence each on the participant results
   - Table "Audience tasks and results": correct answers per task, clarity ratings, first-glance results

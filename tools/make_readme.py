@@ -77,7 +77,7 @@ python -m http.server 8000                             # a local static server
 
 The data bundle in `data/` is committed, so the page also runs without the first four steps: serve the folder, or open `index.html` straight from disk (it then reads `data/bundle.js`, the same CSV text). After loading, the page makes no network request.
 
-Hosted copy: the page is a static site, deployed on Vercel from this repository. `vercel.json` selects no framework and no install step; its build step only copies the page (`index.html`, `css/`, `js/`, `vendor/`, `data/`) into `public/`, which Vercel serves. `.vercelignore` leaves the Python preparation and check code out of the upload. GitHub Pages (branch `main`, folder `/`) works the same way. The release that matches this README is tag `v1.0.0`.
+Live page: https://kumar-project-visualization-final-m.vercel.app/ . The page is a static site, deployed on Vercel from this repository. `vercel.json` selects no framework and no install step; its build step only copies the page (`index.html`, `css/`, `js/`, `vendor/`, `data/`) into `public/`, which Vercel serves. `.vercelignore` leaves the Python preparation and check code out of the upload. GitHub Pages (branch `main`, folder `/`) works the same way. The release that matches this README is tag `v1.0.0`.
 
 Final report (LaTeX, IEEE format, Overleaf-ready): `report/main.tex` with its figures in `report/figs/`; `tools/report_data.py` and `tools/ecg_summary.py` write the extra numbers it quotes.
 
@@ -163,7 +163,6 @@ The browser test reads these numbers off the page; `verify.py` recomputes them w
 - No timed rehearsals and no backup screen recording.
 - Tested in Chromium only (headless); Firefox and Safari were not tried.
 - The `pip install` and `--download` steps of the fresh-clone path need internet and were not run here (see "Fresh clone").
-- The live deployment is set up from your Vercel account (import this repository; `vercel.json` makes it a static site). Put its address in this README and in `report/main.tex` (the `\\site` macro).
 - The release tag `v1.0.0` is not on GitHub yet (this workspace may push branches but not tags): Releases, "Draft a new release", choose a tag, type `v1.0.0`, target `main`, Publish.
 
 ## Files
