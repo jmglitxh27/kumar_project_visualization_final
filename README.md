@@ -1,6 +1,6 @@
 # From Noise to Signal: why filters work, and when they cannot
 
-Project 2 of Dynamic Scientific Storytelling (solo project by Alejandro Chavez-Mayoral, extending Project 1): nine linked views on one shared state that ask *can we get the wanted tone back out of the noise?*, built as the proposal describes, with a simulation mode (the Project 1 model, extended) and an observation mode (real heartbeat recordings from PhysioNet with real noise).
+Project 2 of Dynamic Scientific Storytelling : nine linked views on one shared state that ask *can we get the wanted tone back out of the noise?*, built as the proposal describes, with a simulation mode (the Project 1 model, extended) and an observation mode (real heartbeat recordings from PhysioNet with real noise).
 
 **Results in one line:** 64 of 64 numerical checks against NumPy/SciPy pass; 97 of 97 browser checks pass; 8 of 8 numbers read off the page agree with SciPy to the digits shown. No person has used the page yet (see "Not done").
 
